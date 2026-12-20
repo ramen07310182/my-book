@@ -1,6 +1,7 @@
 ﻿{
   "_guide": [
     "小説は works/Novel/、漫画は works/Comic/ に配置します。各分類フォルダからの相対パスを id にし、全作品で重複しないようにします。表紙は cover.jpg が標準で、cover で別名を指定できます。下の works 配列に項目を追加してください。",
+    "五十音順に使う読みをひらがなで指定できます。単独作品は titleKana、シリーズは seriesKana です。",
     "同じシリーズの漫画には共通の series と巻番号 volume を指定します。漫画は pages/001.jpg から順に配置し pageCount を指定。任意のファイル名の場合は pageCount の代わりに pages 配列に作品フォルダからの相対パスを読む順に列挙します。",
     "小説は UTF-8 の body.txt が標準です。1話分の本文をそのまま入れると画面に合わせて自動でページを分けます。初回は縦書きで、direction に h を指定すると横書きになります。［改ページ］だけの行で手動の区切りも指定できます。body に body.md 等を指定する場合もプレーンテキスト表示です。JSON では末尾の余分なカンマに注意してください。"
   ],
@@ -9,6 +10,7 @@
         "id":  "北海道あるある/冬あるある",
         "type":  "manga",
         "series":  "北海道あるある",
+        "seriesKana": "ほっかいどうあるある",
         "volume":  1,
         "title":  "冬あるある",
         "tags":  [
@@ -44,6 +46,7 @@
         "id":  "北海道あるある/買い物・北海道限定商品あるある",
         "type":  "manga",
         "series":  "北海道あるある",
+        "seriesKana": "ほっかいどうあるある",
         "volume":  2,
         "title":  "買い物・北海道限定商品あるある",
         "tags":  [
@@ -70,6 +73,7 @@
         "id":  "北海道あるある/距離・移動あるある",
         "type":  "manga",
         "series":  "北海道あるある",
+        "seriesKana": "ほっかいどうあるある",
         "volume":  3,
         "title":  "距離・移動あるある",
         "tags":  [
@@ -96,6 +100,7 @@
         "id":  "北海道あるある/北海道弁・言葉あるある",
         "type":  "manga",
         "series":  "北海道あるある",
+        "seriesKana": "ほっかいどうあるある",
         "volume":  4,
         "title":  "北海道弁・言葉あるある",
         "tags":  [
@@ -122,6 +127,7 @@
         "id": "お客さんのほう",
         "type": "novel",
         "title": "お客さんのほう",
+        "titleKana": "おきゃくさんのほう",
         "tags": ["第1話"],
         "cover": "cover.png",
         "body": "episode01.txt",
@@ -131,6 +137,7 @@
         "id": "人生返品センター",
         "type": "novel",
         "title": "人生返品センター",
+        "titleKana": "じんせいへんぴんせんたー",
         "tags": ["第1話","袋はご利用ですか"],
         "cover": "cover.png",
         "body": "episode01.txt",
@@ -140,6 +147,7 @@
         "id": "午前二時の忘れ物屋",
         "type": "novel",
         "title": "午前二時の忘れ物屋",
+        "titleKana": "ごぜんにじのわすれものや",
         "tags": ["第1話","リクエストは一曲まで"],
         "cover": "cover.png",
         "body": "episode01.txt",
@@ -149,6 +157,7 @@
         "id": "明日、あなたを忘れます",
         "type": "novel",
         "title": "明日、あなたを忘れます",
+        "titleKana": "あしたあなたをわすれます",
         "tags": ["第1話","昨日の続きから"],
         "cover": "cover.png",
         "body": "episode01.txt",
@@ -158,6 +167,7 @@
         "id": "母のスマホに私がいる",
         "type": "novel",
         "title": "母のスマホに私がいる",
+        "titleKana": "ははのすまほにわたしがいる",
         "tags": ["第1話","起きてるほう"],
         "cover": "cover.png",
         "body": "episode01.txt",
@@ -167,6 +177,7 @@
         "id": "遺品は嘘をつかない",
         "type": "novel",
         "title": "遺品は嘘をつかない",
+        "titleKana": "いひんはうそをつかない",
         "tags": ["第1話","父の持ち時間"],
         "cover": "cover.png",
         "body": "episode01.txt",

@@ -69,3 +69,9 @@ article{white-space:pre-wrap;overflow-wrap:anywhere;line-break:strict;letter-spa
 #view.strip,#view.prose{touch-action:pan-y pinch-zoom}
 #view.spread,#view.strip{user-select:none;-webkit-user-select:none}
 #view img{pointer-events:none}
+nav{flex-wrap:wrap}
+#sort{margin-left:auto;margin-bottom:5px;font-size:14px;padding:6px 10px}
+@media(max-width:540px){
+ nav button{padding:10px 9px;font-size:14px}
+ #sort{font-size:13px;padding:6px 4px}
+}

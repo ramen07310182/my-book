@@ -71,6 +71,15 @@ function card(w, volumes) {
   grid.append(link)
 }
 
+const sortMenu = document.querySelector('#sort')
+const sortKey = 'my-book-shelf-sort'
+const kana = new Intl.Collator('ja', {numeric:true})
+function compareGroups(a, b) {
+  if (sortMenu.value === 'volumes' && a.length !== b.length) return b.length - a.length
+  const reading = w => w.series ? w.seriesKana || w.series : w.titleKana || w.title
+  return kana.compare(reading(a[0]), reading(b[0]))
+}
+
 function render() {
   renderRecent()
   grid.replaceChildren()
@@ -87,7 +96,9 @@ function render() {
     if (!groups.has(key)) groups.set(key, [])
     groups.get(key).push(w)
   }
-  for (const items of groups.values()) {
+  const ordered = Array.from(groups.values())
+  if (!series && sortMenu.value !== 'catalog') ordered.sort(compareGroups)
+  for (const items of ordered) {
     if (!items.some(matches)) continue
     const first = items[0]
     card(first, !series && first.series ? items : null)
@@ -105,6 +116,16 @@ async function load() {
       document.querySelector('nav').remove()
       document.querySelector('#back').hidden = false
       works.sort((a,b) => (a.volume || 0) - (b.volume || 0))
+    }
+    if (!series) {
+      try {
+        const saved = localStorage.getItem(sortKey)
+        if (Array.from(sortMenu.options).some(o => o.value === saved)) sortMenu.value = saved
+      } catch {}
+      sortMenu.onchange = () => {
+        try { localStorage.setItem(sortKey, sortMenu.value) } catch {}
+        render()
+      }
     }
     render()
     tabs.forEach(tab => tab.onclick = () => {
