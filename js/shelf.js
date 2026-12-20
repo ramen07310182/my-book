@@ -55,6 +55,11 @@ function card(w, volumes) {
     link.querySelector('b').textContent = w.series
     link.querySelector('span').textContent = '全' + volumes.length + '巻'
     link.querySelector('small').textContent = '巻一覧を見る ›'
+  } else if (w.type === 'manga' && w.pages?.length === 0) {
+    link.setAttribute('aria-disabled', 'true')
+    link.querySelector('b').textContent = w.title
+    link.querySelector('span').textContent = '本文準備中'
+    link.querySelector('small').textContent = w.volume ? '第' + w.volume + '巻' : '漫画'
   } else {
     link.href = './viewer.html?id=' + encodeURIComponent(w.id)
     link.querySelector('b').textContent = w.title
