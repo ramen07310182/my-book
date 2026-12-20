@@ -14,7 +14,7 @@ function render() {
     const link = document.createElement('a')
     link.href = './viewer.html?id=' + encodeURIComponent(w.id)
     link.innerHTML = '<div class="cover"><img alt=""><span></span></div><b></b><small></small>'
-    link.querySelector('img').src = './works/' + w.id + '/cover.jpg'
+    link.querySelector('img').src = './works/' + w.id + '/' + (w.cover || 'cover.jpg')
     link.querySelector('b').textContent = w.title
     link.querySelector('small').textContent = [w.type === 'manga' ? '漫画' : '小説', ...w.tags].join(' ・ ')
     let badge = '未読'
