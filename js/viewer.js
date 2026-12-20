@@ -125,12 +125,31 @@ function manga(w, base) {
   draw()
 }
 
-function novel(text) {
+function novel(text, work) {
+  const pages = text.trimEnd().split(/\r?\n［改ページ］\r?\n/)
+  const paged = pages.length > 1
+  if (!state.direction) state.direction = work.direction || 'h'
+  const slider = $('#page')
+  if (paged) {
+    state.page = Math.min(pages.length, Math.max(1, state.page || 1))
+    $('footer').hidden = false
+    slider.max = pages.length
+    slider.oninput = () => jump(Number(slider.value))
+    $('#next').onclick = () => turn(1)
+    $('#prev').onclick = () => turn(-1)
+    window.onkeydown = e => {
+      if (e.target.matches('select,input')) return
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+        e.preventDefault()
+        turn(e.key === 'ArrowLeft' ? 1 : -1)
+      }
+    }
+  }
   view.className = 'prose'
   const article = document.createElement('article')
-  article.textContent = text
+  article.textContent = paged ? pages[state.page-1] : text
   view.replaceChildren(article)
-  state.ratio = state.ratio || 0
+  let fraction = (paged ? state.inPage : state.ratio) || 0
   option('size','文字サイズ',['18','14','16','20','24','28','32'].map(v=>[v,v+'px']),apply)
   option('spacing','行間',['1.9','1.5','2.3','2.7'].map(v=>[v,'行間 '+v]),apply)
   option('theme','背景',[['dark','ダーク'],['sepia','セピア'],['light','ライト']],apply)
@@ -138,7 +157,17 @@ function novel(text) {
   const vertical = () => state.direction === 'v'
   const length = () => vertical() ? view.scrollWidth-view.clientWidth : view.scrollHeight-view.clientHeight
   function status() {
-    $('#position').textContent = Math.round(state.ratio*100) + '%'
+    if (paged) {
+      state.inPage = fraction
+      state.ratio = state.page / pages.length
+      slider.value = state.page
+      $('#position').textContent = state.page + ' / ' + pages.length
+      $('#prev').disabled = state.page === 1 && (!length() || fraction === 0)
+      $('#next').disabled = state.page === pages.length && (!length() || fraction === 1)
+    } else {
+      state.ratio = fraction
+      $('#position').textContent = Math.round(state.ratio*100) + '%'
+    }
     save()
   }
   function apply() {
@@ -146,24 +175,37 @@ function novel(text) {
     view.style.fontSize = state.size+'px'
     view.style.lineHeight = state.spacing
     view.style.writingMode = vertical() ? 'vertical-rl' : 'horizontal-tb'
-    const offset = length()*state.ratio
+    const offset = length()*fraction
     view.scrollTo(vertical() ? -offset : 0, vertical() ? 0 : offset)
     status()
   }
   view.onscroll = () => {
     if (!length()) return
     const offset = vertical() ? -view.scrollLeft : view.scrollTop
-    state.ratio = Math.max(0,Math.min(1,offset/length()))
+    fraction = Math.max(0,Math.min(1,offset/length()))
     status()
   }
-  enableSwipe(dir => {
+  function jump(page, fromEnd = false) {
+    if (page < 1 || page > pages.length) return
+    state.page = page
+    article.textContent = pages[page-1]
+    fraction = fromEnd && length() ? 1 : 0
+    apply()
+  }
+  function turn(dir) {
+    const offset = vertical() ? -view.scrollLeft : view.scrollTop
+    if (paged && (dir > 0 ? length() - offset < 1 : offset < 1)) {
+      jump(state.page + dir, dir < 0)
+      return
+    }
     // Keep one line visible across turns, even after changing the font size.
     const extent = vertical() ? view.clientWidth : view.clientHeight
     const line = parseFloat(getComputedStyle(article).lineHeight)
     const distance = Math.max(1, Math.floor(extent / line) - 1) * line
     if (vertical()) view.scrollLeft -= dir * distance
     else view.scrollTop += dir * distance
-  })
+  }
+  enableSwipe(turn)
   view.onwheel = e => {
     if (vertical() && !e.ctrlKey && Math.abs(e.deltaY)>Math.abs(e.deltaX)) {
       e.preventDefault()
@@ -185,7 +227,7 @@ async function init() {
     document.title = $('#title').textContent = w.title
     const base = './works/' + id + '/'
     if (w.type === 'manga') manga(w, base)
-    else novel(await readBookFile(base + (w.body || 'body.txt')))
+    else novel(await readBookFile(base + (w.body || 'body.txt')), w)
   } catch { view.textContent = '作品を読み込めません。作品IDとファイルの配置を確認してください。' }
 }
 init()

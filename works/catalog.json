@@ -2,7 +2,7 @@
   "_guide": [
     "works 内に作品フォルダを作り、works からの相対パスを id にします。表紙は cover.jpg が標準で、cover で別名を指定できます。下の works 配列に項目を追加してください。",
     "同じシリーズの漫画には共通の series と巻番号 volume を指定します。漫画は pages/001.jpg から順に配置し pageCount を指定。任意のファイル名の場合は pageCount の代わりに pages 配列に作品フォルダからの相対パスを読む順に列挙します。",
-    "小説は UTF-8 の body.txt が標準です。body に body.md 等を指定する場合もプレーンテキスト表示です。JSON では末尾の余分なカンマに注意してください。"
+    "小説は UTF-8 の body.txt が標準です。direction に v を指定すると初回は縦書きです。［改ページ］だけの行でページを区切れます。body に body.md 等を指定する場合もプレーンテキスト表示です。JSON では末尾の余分なカンマに注意してください。"
   ],
   "works": [
     {
@@ -117,6 +117,16 @@
                       "009_北海道弁「あずましくない」解説漫画.png",
                       "010_北海道弁「押ささる」大騒動.png"
                   ]
+    },
+    {
+        "id": "snow-radio",
+        "type": "novel",
+        "title": "雪のち、ラジオ",
+        "tags": ["短編", "北海道", "サンプル"],
+        "cover": "cover.svg",
+        "body": "body.txt",
+        "direction": "v",
+        "pageCount": 10
     }
   ]
 }
