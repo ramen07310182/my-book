@@ -65,3 +65,7 @@ article{white-space:pre-wrap;overflow-wrap:anywhere;max-inline-size:42em;margin-
  #recentBooks{display:flex;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:6px}
  #recentBooks a{flex:0 0 min(86%,310px);scroll-snap-align:start}
 }
+#view.spread{touch-action:pinch-zoom}
+#view.strip,#view.prose{touch-action:pan-y pinch-zoom}
+#view.spread,#view.strip{user-select:none;-webkit-user-select:none}
+#view img{pointer-events:none}

@@ -23,25 +23,36 @@ function option(name, label, choices, update) {
 }
 
 function enableSwipe(turn) {
-  let start
-  view.style.touchAction = 'pan-y pinch-zoom'
-  view.addEventListener('touchstart', e => {
-    start = e.touches.length === 1 && !(window.visualViewport?.scale > 1)
-      ? e.touches[0] : null
-  }, {passive:true})
-  view.addEventListener('touchcancel', () => { start = null })
-  view.addEventListener('touchend', e => {
-    const from = start
-    start = null
-    if (!from || e.touches.length || !window.getSelection().isCollapsed) return
-    const to = e.changedTouches[0]
-    const dx = to.clientX - from.clientX
-    const dy = to.clientY - from.clientY
-    if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy) * 1.5) return
-    // Prevent the same gesture from also triggering the manga tap handler.
-    if (e.cancelable) e.preventDefault()
+  let start = null
+  let suppressClick = false
+  const reset = () => { start = null }
+  view.addEventListener('pointerdown', e => {
+    suppressClick = false
+    if (e.pointerType === 'mouse' || !e.isPrimary) return reset()
+    start = {id:e.pointerId, x:e.clientX, y:e.clientY}
+    view.setPointerCapture(e.pointerId)
+  })
+  view.addEventListener('pointercancel', reset)
+  view.addEventListener('lostpointercapture', e => {
+    if (start?.id === e.pointerId) reset()
+  })
+  view.addEventListener('pointerup', e => {
+    if (!start || e.pointerId !== start.id) return
+    const dx = e.clientX - start.x
+    const dy = e.clientY - start.y
+    reset()
+    suppressClick = Math.hypot(dx,dy) > 12
+    if (Math.abs(dx) < 24 || Math.abs(dx) < Math.abs(dy) * 1.25) return
+    if (view.classList.contains('prose') && window.getSelection()?.isCollapsed === false) return
     turn(dx < 0 ? 1 : -1)
-  }, {passive:false})
+  })
+  // A browser may send a compatibility click after a drag.
+  view.addEventListener('click', e => {
+    if (suppressClick && e.detail) {
+      e.stopImmediatePropagation()
+      suppressClick = false
+    }
+  }, true)
 }
 
 function manga(w, base) {
