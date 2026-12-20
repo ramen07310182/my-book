@@ -1,0 +1,11 @@
+﻿{
+  "_guide": [
+    "works 内に半角英数字・ハイフン・下線の固有の id と同名のフォルダを作り、cover.jpg を入れます。下の works 配列に項目を追加してください。",
+    "漫画は pages/001.jpg から順に配置し pageCount を指定。任意のファイル名の場合は pageCount の代わりに pages 配列に作品フォルダからの相対パスを読む順に列挙します。",
+    "小説は UTF-8 の body.txt が標準です。body に body.md 等を指定する場合もプレーンテキスト表示です。JSON では末尾の余分なカンマに注意してください。"
+  ],
+  "works": [
+    {"id":"orbit","type":"manga","title":"月まで、あと一駅","tags":["SF","短編"],"pageCount":6},
+    {"id":"letter","type":"novel","title":"雨の郵便局","tags":["幻想","短編"],"body":"body.txt"}
+  ]
+}

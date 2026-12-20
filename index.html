@@ -1,0 +1,15 @@
+﻿<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>本棚 | MY BOOK</title>
+<link rel="stylesheet" href="./css/style.css">
+<script defer src="./js/shelf.js"></script>
+<header><div class="wrap brand"><i></i>MY BOOK</div></header>
+<main class="wrap">
+ <div class="row"><h1>本棚 <small id="count"></small></h1>
+ <input type="search" id="search" placeholder="タイトル・タグで検索" aria-label="タイトル・タグで検索"></div>
+ <nav aria-label="種別"><button data-type="all" aria-pressed="true">すべて</button><button data-type="manga">漫画</button><button data-type="novel">小説</button></nav>
+ <div id="grid" aria-live="polite">読み込み中…</div>
+</main>
+</html>
