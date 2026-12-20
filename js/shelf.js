@@ -33,7 +33,7 @@ function renderRecent() {
     const link = document.createElement('a')
     link.href = './viewer.html?id=' + encodeURIComponent(w.id)
     link.innerHTML = '<img alt=""><div><small></small><b></b><span></span><progress max="1" aria-label="読書進捗"></progress></div>'
-    link.querySelector('img').src = './works/' + w.id + '/' + (w.cover || 'cover.jpg')
+    link.querySelector('img').src = workBase(w) + (w.cover || 'cover.jpg')
     link.querySelector('small').textContent = w.series
       ? w.series + ' ・ 第' + w.volume + '巻'
       : w.type === 'manga' ? '漫画' : '小説'
@@ -48,7 +48,7 @@ function renderRecent() {
 function card(w, volumes) {
   const link = document.createElement('a')
   link.innerHTML = '<div class="cover"><img alt=""><span></span></div><b></b><small></small>'
-  link.querySelector('img').src = './works/' + w.id + '/' + (w.cover || 'cover.jpg')
+  link.querySelector('img').src = workBase(w) + (w.cover || 'cover.jpg')
   if (volumes) {
     link.className = 'collection'
     link.href = './index.html?series=' + encodeURIComponent(w.series)

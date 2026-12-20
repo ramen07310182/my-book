@@ -1,4 +1,9 @@
-﻿async function readBookFile(path) {
+﻿function workBase(work) {
+  const folder = work.type === 'novel' ? 'Novel' : 'Comic'
+  return './works/' + folder + '/' + work.id + '/'
+}
+
+async function readBookFile(path) {
   if (location.protocol === 'file:') {
     if (!window.localBooks) {
       await new Promise((resolve, reject) => {

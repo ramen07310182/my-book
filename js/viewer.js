@@ -259,7 +259,7 @@ async function init() {
       back.textContent = '‹ 巻一覧'
     }
     document.title = $('#title').textContent = w.title
-    const base = './works/' + id + '/'
+    const base = workBase(w)
     if (w.type === 'manga') manga(w, base)
     else novel(await readBookFile(base + (w.body || 'body.txt')), w)
   } catch { view.textContent = '作品を読み込めません。作品IDとファイルの配置を確認してください。' }
