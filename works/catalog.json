@@ -5,8 +5,6 @@
     "小説は UTF-8 の body.txt が標準です。body に body.md 等を指定する場合もプレーンテキスト表示です。JSON では末尾の余分なカンマに注意してください。"
   ],
   "works": [
-    {"id":"orbit","type":"manga","title":"月まで、あと一駅","tags":["SF","短編"],"pageCount":6},
-    {"id":"letter","type":"novel","title":"雨の郵便局","tags":["幻想","短編"],"body":"body.txt"},
     {
         "id":  "北海道あるある/冬あるある",
         "type":  "manga",

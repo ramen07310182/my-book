@@ -21,6 +21,28 @@ function option(name, label, choices, update) {
   $('#controls').append(el)
 }
 
+function enableSwipe(turn) {
+  let start
+  view.style.touchAction = 'pan-y pinch-zoom'
+  view.addEventListener('touchstart', e => {
+    start = e.touches.length === 1 && !(window.visualViewport?.scale > 1)
+      ? e.touches[0] : null
+  }, {passive:true})
+  view.addEventListener('touchcancel', () => { start = null })
+  view.addEventListener('touchend', e => {
+    const from = start
+    start = null
+    if (!from || e.touches.length || !window.getSelection().isCollapsed) return
+    const to = e.changedTouches[0]
+    const dx = to.clientX - from.clientX
+    const dy = to.clientY - from.clientY
+    if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy) * 1.5) return
+    // Prevent the same gesture from also triggering the manga tap handler.
+    if (e.cancelable) e.preventDefault()
+    turn(dx < 0 ? 1 : -1)
+  }, {passive:false})
+}
+
 function manga(w, base) {
   const files = w.pages || Array.from({length:w.pageCount}, (_,i) =>
     'pages/' + String(i + 1).padStart(3,'0') + '.jpg')
@@ -79,6 +101,7 @@ function manga(w, base) {
   slider.oninput = () => go(Number(slider.value))
   $('#next').onclick = () => turn(1)
   $('#prev').onclick = () => turn(-1)
+  enableSwipe(turn)
   view.onclick = e => turn(e.clientX < innerWidth/2 ? 1 : -1)
   window.onkeydown = e => {
     if (e.target.matches('select,input')) return
@@ -121,6 +144,14 @@ function novel(text) {
     state.ratio = Math.max(0,Math.min(1,offset/length()))
     status()
   }
+  enableSwipe(dir => {
+    // Keep one line visible across turns, even after changing the font size.
+    const extent = vertical() ? view.clientWidth : view.clientHeight
+    const line = parseFloat(getComputedStyle(article).lineHeight)
+    const distance = Math.max(1, Math.floor(extent / line) - 1) * line
+    if (vertical()) view.scrollLeft -= dir * distance
+    else view.scrollTop += dir * distance
+  })
   view.onwheel = e => {
     if (vertical() && !e.ctrlKey && Math.abs(e.deltaY)>Math.abs(e.deltaX)) {
       e.preventDefault()
