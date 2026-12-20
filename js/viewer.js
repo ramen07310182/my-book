@@ -44,7 +44,7 @@ function enableSwipe(turn) {
     suppressClick = Math.hypot(dx,dy) > 12
     if (Math.abs(dx) < 24 || Math.abs(dx) < Math.abs(dy) * 1.25) return
     if (view.classList.contains('prose') && window.getSelection()?.isCollapsed === false) return
-    turn(dx < 0 ? 1 : -1)
+    turn(dx > 0 ? 1 : -1)
   })
   // A browser may send a compatibility click after a drag.
   view.addEventListener('click', e => {
