@@ -126,6 +126,51 @@
         "cover": "cover.png",
         "body": "episode01.txt",
         "direction": "v"
+    },
+    {
+        "id": "人生返品センター",
+        "type": "novel",
+        "title": "人生返品センター",
+        "tags": ["第1話","袋はご利用ですか"],
+        "cover": "cover.png",
+        "body": "episode01.txt",
+        "direction": "v"
+    },
+    {
+        "id": "午前二時の忘れ物屋",
+        "type": "novel",
+        "title": "午前二時の忘れ物屋",
+        "tags": ["第1話","リクエストは一曲まで"],
+        "cover": "cover.png",
+        "body": "episode01.txt",
+        "direction": "v"
+    },
+    {
+        "id": "明日、あなたを忘れます",
+        "type": "novel",
+        "title": "明日、あなたを忘れます",
+        "tags": ["第1話","昨日の続きから"],
+        "cover": "cover.png",
+        "body": "episode01.txt",
+        "direction": "v"
+    },
+    {
+        "id": "母のスマホに私がいる",
+        "type": "novel",
+        "title": "母のスマホに私がいる",
+        "tags": ["第1話","起きてるほう"],
+        "cover": "cover.png",
+        "body": "episode01.txt",
+        "direction": "v"
+    },
+    {
+        "id": "遺品は嘘をつかない",
+        "type": "novel",
+        "title": "遺品は嘘をつかない",
+        "tags": ["第1話","父の持ち時間"],
+        "cover": "cover.png",
+        "body": "episode01.txt",
+        "direction": "v"
     }
   ]
 }
