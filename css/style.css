@@ -45,3 +45,9 @@ footer{padding:9px}
 #view[data-theme=light]{background:white;color:#252525}
 article{white-space:pre-wrap;overflow-wrap:anywhere;max-inline-size:42em;margin-inline:auto;padding:2em 6%;letter-spacing:.05em}
 @media(max-width:540px){input[type=search]{width:100%}nav{gap:0}select{font-size:12px;padding:5px 2px}footer{gap:5px}footer button{padding:6px}article{padding:1em}}
+#back{display:inline-block;margin-bottom:16px;color:var(--accent)}
+#back[hidden]{display:none}
+.row + #grid{margin-top:28px}
+.collection .cover{box-shadow:3px 3px #444451,6px 6px #30303b,0 8px 16px #0006}
+.collection span{background:#ff814e;color:#20130e;font-weight:bold;padding:4px 12px}
+.collection small{color:var(--accent)}

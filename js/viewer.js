@@ -134,6 +134,11 @@ async function init() {
   try {
     const w = JSON.parse(await readBookFile('./works/catalog.json')).works.find(item=>item.id===id)
     if (!w) throw Error()
+    if (w.series) {
+      const back = $('header a')
+      back.href = './index.html?series=' + encodeURIComponent(w.series)
+      back.textContent = '‹ 巻一覧'
+    }
     document.title = $('#title').textContent = w.title
     const base = './works/' + id + '/'
     if (w.type === 'manga') manga(w, base)
