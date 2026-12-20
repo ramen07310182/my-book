@@ -31,9 +31,7 @@ function render() {
 
 async function load() {
   try {
-    const res = await fetch('./works/catalog.json')
-    if (!res.ok) throw Error()
-    works = (await res.json()).works
+    works = JSON.parse(await readBookFile('./works/catalog.json')).works
     render()
     tabs.forEach(tab => tab.onclick = () => {
       type = tab.dataset.type
@@ -43,6 +41,6 @@ async function load() {
     search.oninput = render
     window.onpageshow = render
     window.onstorage = render
-  } catch { grid.textContent = '作品一覧を読み込めません。HTTP 配信と catalog.json を確認してください。' }
+  } catch { grid.textContent = location.protocol === 'file:' ? 'update-local.cmd を実行して再読み込みしてください。' : '作品一覧を読み込めません。works/catalog.json を確認してください。' }
 }
 load()

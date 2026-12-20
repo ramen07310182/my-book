@@ -130,19 +130,14 @@ function novel(text) {
   window.onresize = apply
   apply()
 }
-async function read(path) {
-  const res = await fetch(path)
-  if (!res.ok) throw Error()
-  return res.text()
-}
 async function init() {
   try {
-    const w = JSON.parse(await read('./works/catalog.json')).works.find(item=>item.id===id)
+    const w = JSON.parse(await readBookFile('./works/catalog.json')).works.find(item=>item.id===id)
     if (!w) throw Error()
     document.title = $('#title').textContent = w.title
     const base = './works/' + id + '/'
     if (w.type === 'manga') manga(w, base)
-    else novel(await read(base + (w.body || 'body.txt')))
+    else novel(await readBookFile(base + (w.body || 'body.txt')))
   } catch { view.textContent = '作品を読み込めません。作品IDとファイルの配置を確認してください。' }
 }
 init()
