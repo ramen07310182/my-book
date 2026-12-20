@@ -119,21 +119,12 @@
                   ]
     },
     {
-        "id": "snow-radio",
+        "id": "お客さんのほう",
         "type": "novel",
-        "title": "雪のち、ラジオ",
-        "tags": ["短編", "北海道", "サンプル"],
-        "cover": "cover.svg",
-        "body": "body.txt",
-        "direction": "v"
-    },
-    {
-        "id": "tide",
-        "type": "novel",
-        "title": "潮待ち映画館",
-        "tags": ["北海道", "青春", "サンプル"],
-        "cover": "cover.svg",
-        "body": "body.txt",
+        "title": "お客さんのほう",
+        "tags": ["第1話"],
+        "cover": "cover.png",
+        "body": "episode01.txt",
         "direction": "v"
     }
   ]
