@@ -51,3 +51,17 @@ article{white-space:pre-wrap;overflow-wrap:anywhere;max-inline-size:42em;margin-
 .collection .cover{box-shadow:3px 3px #444451,6px 6px #30303b,0 8px 16px #0006}
 .collection span{background:#ff814e;color:#20130e;font-weight:bold;padding:4px 12px}
 .collection small{color:var(--accent)}
+#recent{margin-bottom:32px}
+#recent h2{font-size:20px;margin:0 0 14px}
+#recentBooks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+#recentBooks a{display:flex;gap:14px;align-items:center;padding:12px;background:#202029;border:1px solid var(--line);border-radius:10px}
+#recentBooks a:is(:hover,:focus-visible){border-color:var(--accent)}
+#recentBooks img{width:66px;aspect-ratio:2/3;object-fit:cover;border-radius:4px}
+#recentBooks div{flex:1;min-width:0}
+#recentBooks b,#recentBooks small{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#recentBooks span{font-size:14px;color:#ff926b}
+#recentBooks progress{display:block;margin-top:8px;width:100%;height:5px;accent-color:var(--accent)}
+@media(max-width:880px){
+ #recentBooks{display:flex;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:6px}
+ #recentBooks a{flex:0 0 min(86%,310px);scroll-snap-align:start}
+}

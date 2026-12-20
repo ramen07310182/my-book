@@ -5,14 +5,44 @@ const series = new URLSearchParams(location.search).get('series')
 const normalize = s => s.normalize('NFKC').toLowerCase()
 let works = [], type = 'all'
 
-function progress(w) {
+function readingState(w) {
   try {
     const p = JSON.parse(localStorage.getItem('my-book:' + w.id))
-    if (p) return w.type === 'manga'
-      ? p.page + ' / ' + (w.pages?.length || w.pageCount) + ' ページ'
-      : Math.round(p.ratio * 100) + '%'
+    if (Number.isFinite(w.type === 'manga' ? p?.page : p?.ratio)) return p
   } catch {}
-  return '未読'
+}
+
+function progress(w, p = readingState(w)) {
+  if (!p) return '未読'
+  return w.type === 'manga'
+    ? p.page + ' / ' + (w.pages?.length || w.pageCount) + ' ページ'
+    : Math.round(p.ratio * 100) + '%'
+}
+
+function renderRecent() {
+  if (series) return
+  const list = document.querySelector('#recentBooks')
+  list.replaceChildren()
+  const recent = works.map(w => ({w, p:readingState(w)}))
+    .filter(item => item.p)
+    // Older saves have no timestamp. Keep them after dated entries.
+    .sort((a,b) => (b.p.lastRead || 0) - (a.p.lastRead || 0))
+    .slice(0,3)
+  document.querySelector('#recent').hidden = !recent.length
+  for (const {w,p} of recent) {
+    const link = document.createElement('a')
+    link.href = './viewer.html?id=' + encodeURIComponent(w.id)
+    link.innerHTML = '<img alt=""><div><small></small><b></b><span></span><progress max="1" aria-label="読書進捗"></progress></div>'
+    link.querySelector('img').src = './works/' + w.id + '/' + (w.cover || 'cover.jpg')
+    link.querySelector('small').textContent = w.series
+      ? w.series + ' ・ 第' + w.volume + '巻'
+      : w.type === 'manga' ? '漫画' : '小説'
+    link.querySelector('b').textContent = w.title
+    link.querySelector('span').textContent = progress(w,p) + '  ›'
+    link.querySelector('progress').value = w.type === 'manga'
+      ? p.page / (w.pages?.length || w.pageCount) : p.ratio
+    list.append(link)
+  }
 }
 
 function card(w, volumes) {
@@ -37,6 +67,7 @@ function card(w, volumes) {
 }
 
 function render() {
+  renderRecent()
   grid.replaceChildren()
   const words = normalize(search.value).trim().split(/\s+/)
   const matches = w => {

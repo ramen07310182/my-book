@@ -5,6 +5,7 @@ const key = 'my-book:' + id
 let state = {}
 try { state = JSON.parse(localStorage.getItem(key)) || {} } catch {}
 function save() {
+  state.lastRead = Date.now()
   try { localStorage.setItem(key, JSON.stringify(state)) } catch {}
 }
 function option(name, label, choices, update) {
