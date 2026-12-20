@@ -1,0 +1,26 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1200" viewBox="0 0 800 1200">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#132942"/><stop offset=".56" stop-color="#47888b"/><stop offset=".85" stop-color="#ff965c"/><stop offset="1" stop-color="#ffdc96"/></linearGradient>
+<pattern id="wave" width="163" height="50" patternUnits="userSpaceOnUse"><path d="M0 8h56m45 25h55" stroke="#a4d4b9" opacity=".6" stroke-width="3"/></pattern>
+<pattern id="seats" width="130" height="155" patternUnits="userSpaceOnUse"><rect x="4" y="2" width="121" height="147" rx="29" fill="#b44332"/><rect x="4" y="12" width="121" height="145" rx="29" fill="#732c30"/></pattern>
+</defs>
+<rect width="800" height="1200" fill="#0a1b2a"/>
+<rect width="800" height="740" fill="url(#sky)"/>
+<circle cx="526" cy="697" r="155" fill="#ffe4a6"/>
+<path fill="#143945" d="M0 573l102 47 81-10 208 109 409 6v215H0Z"/>
+<path fill="#22535f" d="M0 731h800v202H0Z"/>
+<path d="M0 733h800v185H0Z" fill="url(#wave)"/>
+<path d="M440 742h165m-134 13h111m-98 15h102m-117 18h80m-49 20h51m-57 24h64" stroke="#f9bd76" stroke-width="7"/>
+<path d="M0 858l217-23 113-45 31 13 31 71 408 5v110H0Z" fill="#0a1b2a"/>
+<path d="M209 821l13-147h37l15 147Z" fill="#ffedbd"/>
+<path d="M215 747h51l4 34h-59Z" fill="#e35a39"/>
+<path d="M211 673h59v-8h-59Zm1-43h57l-29-21Z" fill="#142c3e"/>
+<rect x="220" y="632" width="41" height="31" fill="#ffe69c"/>
+<path d="M261 640L800 467v206l-539-18Z" fill="#fff0b5" opacity=".31"/>
+<g fill="none" stroke="#ffeacb" stroke-width="5"><path d="M138 422q27-4 40 13 8-23 39-25M245 363q15-2 30 9 8-18 27-20"/></g>
+<text x="400" y="211" text-anchor="middle" fill="#fff2d6" font-size="99" font-family="Yu Mincho,serif" font-weight="bold" letter-spacing="9">潮待ち映画館</text>
+<text x="400" y="292" text-anchor="middle" fill="#ffe1ad" font-size="22" letter-spacing="8" font-family="serif">SUMMER MATINÉE</text>
+<path fill="url(#seats)" d="M0 930h800v151H0Z"/>
+<path fill="url(#seats)" transform="translate(65 110)" d="M-65 930h800v151H-65Z"/>
+<path d="M0 1130Q400 1176 800 1130V1200H0Z" fill="#0a1b2a"/>
+</svg>

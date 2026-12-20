@@ -126,95 +126,129 @@ function manga(w, base) {
 }
 
 function novel(text, work) {
-  const pages = text.trimEnd().split(/\r?\n［改ページ］\r?\n/)
-  const paged = pages.length > 1
-  if (!state.direction) state.direction = work.direction || 'h'
+  const sections = text.replace(/\r\n?/g, '\n').trimEnd().split(/\n［改ページ］\n/)
+  const source = sections.join('')
+  if (!source.trim()) throw Error('Empty novel')
+  if (!state.direction) state.direction = work.direction || 'v'
+  // Preserve the start of each existing manual page when upgrading old saves.
+  let anchor = state.offset ?? (sections.length > 1
+    ? sections.slice(0, (state.page || 1) - 1).join('').length
+    : Math.floor((state.ratio || 0) * source.length))
   const slider = $('#page')
-  if (paged) {
-    state.page = Math.min(pages.length, Math.max(1, state.page || 1))
-    $('footer').hidden = false
-    slider.max = pages.length
-    slider.oninput = () => jump(Number(slider.value))
-    $('#next').onclick = () => turn(1)
-    $('#prev').onclick = () => turn(-1)
-    window.onkeydown = e => {
-      if (e.target.matches('select,input')) return
-      if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
-        e.preventDefault()
-        turn(e.key === 'ArrowLeft' ? 1 : -1)
-      }
-    }
-  }
+  $('footer').hidden = false
   view.className = 'prose'
   const article = document.createElement('article')
-  article.textContent = paged ? pages[state.page-1] : text
   view.replaceChildren(article)
-  let fraction = (paged ? state.inPage : state.ratio) || 0
-  option('size','文字サイズ',['18','14','16','20','24','28','32'].map(v=>[v,v+'px']),apply)
-  option('spacing','行間',['1.9','1.5','2.3','2.7'].map(v=>[v,'行間 '+v]),apply)
-  option('theme','背景',[['dark','ダーク'],['sepia','セピア'],['light','ライト']],apply)
-  option('direction','組み方向',[['h','横書き'],['v','縦書き']],apply)
-  const vertical = () => state.direction === 'v'
-  const length = () => vertical() ? view.scrollWidth-view.clientWidth : view.scrollHeight-view.clientHeight
-  function status() {
-    if (paged) {
-      state.inPage = fraction
-      state.ratio = state.page / pages.length
-      slider.value = state.page
-      $('#position').textContent = state.page + ' / ' + pages.length
-      $('#prev').disabled = state.page === 1 && (!length() || fraction === 0)
-      $('#next').disabled = state.page === pages.length && (!length() || fraction === 1)
-    } else {
-      state.ratio = fraction
-      $('#position').textContent = Math.round(state.ratio*100) + '%'
+  let pages = []
+  option('size','文字サイズ',['18','14','16','20','24','28','32'].map(v=>[v,v+'px']),layout)
+  option('spacing','行間',['1.9','1.5','2.3','2.7'].map(v=>[v,'行間 '+v]),layout)
+  option('theme','背景',[['dark','ダーク'],['sepia','セピア'],['light','ライト']],theme)
+  option('direction','組み方向',[['v','縦書き'],['h','横書き']],layout)
+  function theme() { view.dataset.theme = state.theme }
+
+  // Store offsets into the original text, never splitting a grapheme.
+  const segmenter = typeof Intl.Segmenter === 'function'
+    ? new Intl.Segmenter('ja', {granularity:'grapheme'}) : null
+  let base = 0
+  const boundaries = sections.map(section => {
+    const offsets = [base]
+    for (const part of segmenter ? segmenter.segment(section) : section) {
+      base += (part.segment ?? part).length
+      offsets.push(base)
     }
+    return offsets
+  })
+
+  function layout() {
+    const vertical = state.direction === 'v'
+    const width = view.clientWidth, height = view.clientHeight
+    if (!width || !height) return
+    const font = Number(state.size)
+    const limit = Math.min((vertical ? width : height) - 32, font * 39)
+    const inline = Math.min((vertical ? height : width) - 36, font * 38)
+    article.style.writingMode = vertical ? 'vertical-rl' : 'horizontal-tb'
+    article.style.fontSize = font + 'px'
+    article.style.lineHeight = state.spacing
+    article.style.inlineSize = Math.max(font * 2, inline) + 'px'
+    const dimension = vertical ? 'width' : 'height'
+    pages = []
+    // Measure in the reader itself so line wrapping follows the device font.
+    const estimate = Math.max(8, Math.ceil(limit * inline / (font * font * state.spacing)))
+    for (const cuts of boundaries) {
+      let i = 0
+      const end = cuts.length - 1
+      while (i < end) {
+        const fits = j => {
+          article.textContent = source.slice(cuts[i], cuts[j])
+          return article.getBoundingClientRect()[dimension] <= limit + 0.1
+        }
+        let lo = i + 1, hi = Math.min(end, i + estimate)
+        while (hi < end && fits(hi)) {
+          lo = hi
+          hi = Math.min(end, hi + estimate)
+        }
+        while (lo < hi) {
+          const mid = Math.ceil((lo + hi) / 2)
+          if (fits(mid)) lo = mid
+          else hi = mid - 1
+        }
+        // Avoid leaving opening brackets or starting a page with punctuation.
+        while (lo > i + 1 && lo < end &&
+          (/[「『（【〈《]/.test(source[cuts[lo-1]]) ||
+           /[、。！？）」』】〉》…ーっゃゅょ]/.test(source[cuts[lo]]))) lo--
+        const body = source.slice(cuts[i], cuts[lo])
+        if (body.trim()) pages.push({start:cuts[i], body})
+        i = lo
+        while (i < end && source[cuts[i]] === '\n') i++
+      }
+    }
+    slider.max = pages.length
+    const after = pages.findIndex(p => p.start > anchor)
+    show(after < 0 ? pages.length : Math.max(1, after), true)
+  }
+
+  function show(number, keepAnchor = false) {
+    const page = pages[number - 1]
+    if (!page) return
+    if (!keepAnchor) anchor = page.start
+    state.offset = anchor
+    state.page = number
+    state.ratio = number / pages.length
+    article.textContent = page.body
+    slider.value = number
+    $('#position').textContent = number + ' / ' + pages.length
+    $('#prev').disabled = number === 1
+    $('#next').disabled = number === pages.length
     save()
   }
-  function apply() {
-    view.dataset.theme = state.theme
-    view.style.fontSize = state.size+'px'
-    view.style.lineHeight = state.spacing
-    view.style.writingMode = vertical() ? 'vertical-rl' : 'horizontal-tb'
-    const offset = length()*fraction
-    view.scrollTo(vertical() ? -offset : 0, vertical() ? 0 : offset)
-    status()
-  }
-  view.onscroll = () => {
-    if (!length()) return
-    const offset = vertical() ? -view.scrollLeft : view.scrollTop
-    fraction = Math.max(0,Math.min(1,offset/length()))
-    status()
-  }
-  function jump(page, fromEnd = false) {
-    if (page < 1 || page > pages.length) return
-    state.page = page
-    article.textContent = pages[page-1]
-    fraction = fromEnd && length() ? 1 : 0
-    apply()
-  }
-  function turn(dir) {
-    const offset = vertical() ? -view.scrollLeft : view.scrollTop
-    if (paged && (dir > 0 ? length() - offset < 1 : offset < 1)) {
-      jump(state.page + dir, dir < 0)
-      return
-    }
-    // Keep one line visible across turns, even after changing the font size.
-    const extent = vertical() ? view.clientWidth : view.clientHeight
-    const line = parseFloat(getComputedStyle(article).lineHeight)
-    const distance = Math.max(1, Math.floor(extent / line) - 1) * line
-    if (vertical()) view.scrollLeft -= dir * distance
-    else view.scrollTop += dir * distance
-  }
+  const turn = dir => show(state.page + dir)
+  slider.oninput = () => show(Number(slider.value))
+  $('#next').onclick = () => turn(1)
+  $('#prev').onclick = () => turn(-1)
   enableSwipe(turn)
-  view.onwheel = e => {
-    if (vertical() && !e.ctrlKey && Math.abs(e.deltaY)>Math.abs(e.deltaX)) {
+  window.onkeydown = e => {
+    if (e.target.matches('select,input')) return
+    if (['ArrowLeft','ArrowRight'].includes(e.key)) {
       e.preventDefault()
-      view.scrollLeft -= e.deltaY * (e.deltaMode ? 20 : 1)
+      turn(e.key === 'ArrowLeft' ? 1 : -1)
     }
   }
-  window.onresize = apply
-  apply()
+  let wheelTime = 0
+  view.onwheel = e => {
+    if (e.ctrlKey || Math.abs(e.deltaY) < 1) return
+    e.preventDefault()
+    if (Date.now() - wheelTime > 220) turn(Math.sign(e.deltaY))
+    wheelTime = Date.now()
+  }
+  let timer
+  window.onresize = () => {
+    clearTimeout(timer)
+    timer = setTimeout(layout, 150)
+  }
+  theme()
+  layout()
 }
+
 async function init() {
   try {
     const w = JSON.parse(await readBookFile('./works/catalog.json')).works.find(item=>item.id===id)
