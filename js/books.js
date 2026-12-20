@@ -12,7 +12,9 @@
     if (!Object.hasOwn(window.localBooks, path)) throw Error(path)
     return window.localBooks[path]
   }
-  const response = await fetch(path)
+  const response = await fetch(path, {
+    cache: path === './works/catalog.json' ? 'no-cache' : 'default'
+  })
   if (!response.ok) throw Error(path)
   return response.text()
 }
