@@ -39,7 +39,7 @@ nav [aria-pressed=true]{color:var(--gold);border-color:var(--gold);font-weight:7
 #recent[hidden],#back[hidden],[hidden]{display:none}
 :focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 button:hover,a:hover{color:var(--gold)}
-/* Each odd book draws the full shelf under its pair, including a lone last book. */
+/* The first book of each row draws the full shelf, even on a partial row. */
 .bookcase{
   --rail:clamp(7px,1.7vw,14px);
   --board:clamp(14px,2.8vw,22px);
@@ -61,8 +61,8 @@ button:hover,a:hover{color:var(--gold)}
   display:flex;flex-direction:column;align-items:center;position:relative;min-width:0;
   padding:clamp(21px,4vw,32px) 0 15px;text-shadow:0 1px 3px #1b0b02;
 }
-.bookcase>a:nth-child(odd)::after{
-  content:"";position:absolute;inset:0 auto 0 0;width:200%;z-index:-1;
+#grid>a:nth-child(odd)::after,#recentBooks>a:first-child::after{
+  content:"";position:absolute;inset:0 auto 0 0;width:var(--shelf-width,200%);z-index:-1;
   background:linear-gradient(90deg,#15090480,transparent 10%,transparent 90%,#15090480),
     linear-gradient(#210f08a6,#371b0e55 42%,#1d0a0480 66%,#1d0b04c9),
     var(--wood) center var(--grain,0%) / 100% auto;
@@ -73,8 +73,8 @@ button:hover,a:hover{color:var(--gold)}
 .bookcase>a::before{
   content:"";order:1;height:var(--board);flex:none;margin-bottom:11px;
 }
-.bookcase>a:nth-child(odd)::before{
-  align-self:flex-start;width:200%;pointer-events:none;
+#grid>a:nth-child(odd)::before,#recentBooks>a:first-child::before{
+  align-self:flex-start;width:var(--shelf-width,200%);pointer-events:none;
   background:linear-gradient(#ffda9f99 0%,#efb47866 23%,#ffdda6cc 26%,#75401950 36%,#5423044d 80%,#331708aa),
     var(--wood) center 35% / 100% auto;
   box-shadow:inset 0 1px #ffe3b673,inset 0 -2px #3a190a99,0 5px 7px #14070099
@@ -101,7 +101,7 @@ button:hover,a:hover{color:var(--gold)}
 .bookcase b{font-size:clamp(14px,2.7vw,17px);line-height:1.5}
 .bookcase small{font-size:clamp(12px,2.1vw,14px);margin-top:3px}
 .collection small{color:var(--gold)}
-#recentBooks{--book:48%}
+#recentBooks{--book:70%;--shelf-width:300%;grid-template-columns:repeat(3,minmax(0,1fr))}
 #recentBooks progress{position:absolute;left:0;bottom:0;width:100%;height:4px;border:0;background:#332219;accent-color:#f3b065}
 progress::-moz-progress-bar{background:#f3b065}
 progress::-webkit-progress-value{background:#f3b065}
@@ -117,5 +117,8 @@ progress::-webkit-progress-value{background:#f3b065}
  #sort{font-size:13px;padding:6px 4px}
  .bookcase>a{padding-bottom:12px}
  .cover span{font-size:11px;bottom:6px;right:4px;padding:2px 5px}
- #recentBooks{--book:56%}
+ #recentBooks{--book:80%}
+ #recentBooks b{font-size:12px}
+ #recentBooks small{font-size:11px}
+ #recentBooks .cover span{font-size:10px;right:2px;padding:2px 3px;white-space:nowrap}
 }
