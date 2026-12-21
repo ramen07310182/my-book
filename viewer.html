@@ -4,11 +4,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>リーダー | MY BOOK</title>
 <link rel="stylesheet" href="./css/style.css?v=pages2">
+<link rel="stylesheet" href="./css/progress.css?v=1">
+<script defer src="./js/progress.js?v=1"></script>
 <script defer src="./js/books.js?v=folders2"></script>
-<script defer src="./js/viewer.js?v=collection1"></script>
+<script defer src="./js/viewer.js?v=sync1"></script>
 <body class="reader">
 <header>
- <div class="row"><a href="./index.html">‹ 本棚</a><strong id="title"></strong><output id="position"></output></div>
+ <div class="row"><a href="./index.html">‹ 本棚</a><strong id="title"></strong><output id="position"></output><button id="syncButton" hidden>履歴同期</button></div>
  <div id="controls"></div>
 </header>
 <main id="view" tabindex="0" aria-label="本文">読み込み中…</main>

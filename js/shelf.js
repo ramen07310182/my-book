@@ -143,6 +143,7 @@ async function load() {
     search.oninput = render
     window.onpageshow = render
     window.onstorage = render
+    readingSync.start(works, render)
   } catch {
     grid.textContent = location.protocol === 'file:' ? 'update-local.cmd を実行して再読み込みしてください。' : '作品一覧を読み込めません。works/catalog.json を確認してください。'
   }

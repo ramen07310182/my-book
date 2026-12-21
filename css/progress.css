@@ -1,0 +1,13 @@
+.brand #syncButton{margin-left:auto}
+#syncButton{font:normal 12px/1.45 sans-serif;padding:5px 8px;white-space:nowrap;color:#ffd1bd}
+#syncPanel{width:min(92vw,460px);max-height:88dvh;overflow:auto;color:#f7f7fb;background:#202029;border:1px solid #474751;border-radius:14px;padding:20px;font:15px/1.65 "Yu Gothic UI",sans-serif}
+#syncPanel::backdrop{background:#000a}
+#syncPanel h2{margin:0;font-size:19px}
+#syncPanel .row{display:flex;justify-content:space-between}
+#syncPanel a,#syncNote{color:#ffac82}
+#syncPanel a{text-decoration:underline}
+#syncPanel .notice{background:#352b2a;padding:10px;border-radius:6px}
+#syncPanel b{display:inline}
+#syncPanel label,#syncPanel small{display:block;margin:10px 0}
+#syncToken{width:100%;cursor:text;font-size:16px}
+#syncPanel .primary{background:#ff8658;color:#181419;font-weight:bold;margin:6px 6px 6px 0}

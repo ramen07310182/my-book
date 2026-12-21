@@ -3,10 +3,28 @@ const view = $('#view')
 const id = new URLSearchParams(location.search).get('id')
 const key = 'my-book:' + id
 let state = {}
-try { state = JSON.parse(localStorage.getItem(key)) || {} } catch {}
+let opened = false, initialSync = true, refreshing = false
+function readSaved() {
+  try { return JSON.parse(localStorage.getItem(key)) || {} } catch { return {} }
+}
 function save() {
-  state.lastRead = Date.now()
-  try { localStorage.setItem(key, JSON.stringify(state)) } catch {}
+  const saved = readSaved()
+  // Background layout events must not overwrite a newer remote position.
+  if (opened && saved.lastRead > (state.lastRead || 0)) return
+  const moved = state.offset == null ? state.page !== saved.page : state.offset !== saved.offset
+  // Do not promote an old cached page just because the initial GET failed.
+  if (!opened && (!initialSync || refreshing)) {
+    opened = true
+    return
+  }
+  if (!opened || moved) state.lastRead = Date.now()
+  try {
+    localStorage.setItem(key, JSON.stringify(state))
+    if (!opened || moved) readingSync.changed()
+  } catch {
+    $('#position').title = '端末に保存できません。ブラウザの設定をご確認ください。'
+  }
+  opened = true
 }
 function option(name, label, choices, update) {
   const el = document.createElement('select')
@@ -251,8 +269,26 @@ function novel(text, work) {
 
 async function init() {
   try {
-    const w = JSON.parse(await readBookFile('./works/catalog.json')).works.find(item=>item.id===id)
+    const catalog = JSON.parse(await readBookFile('./works/catalog.json')).works
+    const w = catalog.find(item=>item.id===id)
     if (!w) throw Error()
+    function checkPosition() {
+      if (opened && readSaved().lastRead > (state.lastRead || 0)) {
+        sessionStorage.setItem('my-book-refresh', id)
+        location.reload()
+      }
+    }
+    initialSync = await readingSync.start(catalog, checkPosition)
+    state = readSaved()
+    try {
+      refreshing = sessionStorage.getItem('my-book-refresh') === id
+      sessionStorage.removeItem('my-book-refresh')
+    } catch {}
+    window.addEventListener('pageshow', e => { if (e.persisted) checkPosition() })
+    window.addEventListener('storage', e => {
+      if (e.key === key && !document.hidden) checkPosition()
+    })
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) checkPosition() })
     if (w.series) {
       const back = $('header a')
       back.href = './index.html?series=' + encodeURIComponent(w.series)
