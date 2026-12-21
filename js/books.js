@@ -1,6 +1,6 @@
-﻿function workBase(work) {
+function workBase(work) {
   const folder = work.type === 'novel' ? 'Novel' : 'Comic'
-  return './works/' + folder + '/' + work.id + '/'
+  return './works/' + folder + '/' + (work.folder || work.id) + '/'
 }
 
 async function readBookFile(path) {

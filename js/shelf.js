@@ -1,9 +1,9 @@
-﻿const grid = document.querySelector('#grid')
+const grid = document.querySelector('#grid')
 const search = document.querySelector('#search')
 const tabs = document.querySelectorAll('nav button')
 const series = new URLSearchParams(location.search).get('series')
 const normalize = s => s.normalize('NFKC').toLowerCase()
-let works = [], type = 'all'
+let works = [], type = 'all', novelList = false
 
 function readingState(w) {
   try {
@@ -35,7 +35,7 @@ function renderRecent() {
     link.innerHTML = '<img alt=""><div><small></small><b></b><span></span><progress max="1" aria-label="読書進捗"></progress></div>'
     link.querySelector('img').src = workBase(w) + (w.cover || 'cover.jpg')
     link.querySelector('small').textContent = w.series
-      ? w.series + ' ・ 第' + w.volume + '巻'
+      ? w.series + (w.volume ? ' ・ 第' + w.volume + '巻' : '')
       : w.type === 'manga' ? '漫画' : '小説'
     link.querySelector('b').textContent = w.title
     link.querySelector('span').textContent = progress(w,p) + '  ›'
@@ -53,8 +53,8 @@ function card(w, volumes) {
     link.className = 'collection'
     link.href = './index.html?series=' + encodeURIComponent(w.series)
     link.querySelector('b').textContent = w.series
-    link.querySelector('span').textContent = '全' + volumes.length + '巻'
-    link.querySelector('small').textContent = '巻一覧を見る ›'
+    link.querySelector('span').textContent = '全' + volumes.length + (w.type === 'novel' ? '作品' : '巻')
+    link.querySelector('small').textContent = w.type === 'novel' ? '作品一覧を見る ›' : '巻一覧を見る ›'
   } else if (w.type === 'manga' && w.pages?.length === 0) {
     link.setAttribute('aria-disabled', 'true')
     link.querySelector('b').textContent = w.title
@@ -64,7 +64,7 @@ function card(w, volumes) {
     link.href = './viewer.html?id=' + encodeURIComponent(w.id)
     link.querySelector('b').textContent = w.title
     link.querySelector('span').textContent = progress(w)
-    link.querySelector('small').textContent = series
+    link.querySelector('small').textContent = series && !novelList
       ? '第' + w.volume + '巻 ・ ' + (w.pages?.length || w.pageCount) + 'ページ'
       : [w.type === 'manga' ? '漫画' : '小説', ...w.tags].join(' ・ ')
   }
@@ -72,11 +72,11 @@ function card(w, volumes) {
 }
 
 const sortMenu = document.querySelector('#sort')
-const sortKey = 'my-book-shelf-sort'
+const sortKey = 'my-book-shelf-sort' + (series ? ':' + series : '')
 const kana = new Intl.Collator('ja', {numeric:true})
 function compareGroups(a, b) {
   if (sortMenu.value === 'volumes' && a.length !== b.length) return b.length - a.length
-  const reading = w => w.series ? w.seriesKana || w.series : w.titleKana || w.title
+  const reading = w => !series && w.series ? w.seriesKana || w.series : w.titleKana || w.title
   return kana.compare(reading(a[0]), reading(b[0]))
 }
 
@@ -97,13 +97,13 @@ function render() {
     groups.get(key).push(w)
   }
   const ordered = Array.from(groups.values())
-  if (!series && sortMenu.value !== 'catalog') ordered.sort(compareGroups)
+  if ((!series || novelList) && sortMenu.value !== 'catalog') ordered.sort(compareGroups)
   for (const items of ordered) {
     if (!items.some(matches)) continue
     const first = items[0]
     card(first, !series && first.series ? items : null)
   }
-  document.querySelector('#count').textContent = grid.childElementCount + (series ? ' 巻' : ' 作品')
+  document.querySelector('#count').textContent = grid.childElementCount + (series && !novelList ? ' 巻' : ' 作品')
   if (!grid.children.length) grid.textContent = '該当する作品はありません。'
 }
 
@@ -113,11 +113,18 @@ async function load() {
     if (series) {
       document.title = series + ' | MY BOOK'
       document.querySelector('h1').firstChild.textContent = series + ' '
-      document.querySelector('nav').remove()
+      novelList = works.some(w => w.series === series && w.type === 'novel')
+      if (novelList) {
+        tabs.forEach(tab => tab.remove())
+        document.querySelector('nav').setAttribute('aria-label', '作品の並び順')
+        sortMenu.querySelector('[value="volumes"]').remove()
+      } else {
+        document.querySelector('nav').remove()
+      }
       document.querySelector('#back').hidden = false
-      works.sort((a,b) => (a.volume || 0) - (b.volume || 0))
+      if (!novelList) works.sort((a,b) => (a.volume || 0) - (b.volume || 0))
     }
-    if (!series) {
+    if (!series || novelList) {
       try {
         const saved = localStorage.getItem(sortKey)
         if (Array.from(sortMenu.options).some(o => o.value === saved)) sortMenu.value = saved

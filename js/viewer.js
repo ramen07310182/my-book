@@ -1,4 +1,4 @@
-﻿const $ = s => document.querySelector(s)
+const $ = s => document.querySelector(s)
 const view = $('#view')
 const id = new URLSearchParams(location.search).get('id')
 const key = 'my-book:' + id
@@ -256,7 +256,7 @@ async function init() {
     if (w.series) {
       const back = $('header a')
       back.href = './index.html?series=' + encodeURIComponent(w.series)
-      back.textContent = '‹ 巻一覧'
+      back.textContent = w.type === 'novel' ? '‹ 作品一覧' : '‹ 巻一覧'
     }
     document.title = $('#title').textContent = w.title
     const base = workBase(w)
