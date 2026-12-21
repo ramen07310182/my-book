@@ -1,0 +1,121 @@
+*{box-sizing:border-box}
+:root{
+  color-scheme:dark;
+  --wood:url("./walnut.jpg");
+  --gold:#f3c183;
+  --cream:#fff4dd;
+  --muted:#d6b99b;
+  --line:#ffffff26;
+}
+body{
+  margin:0;min-height:100vh;background:#1c130e;
+  background-image:linear-gradient(#221711ea,#170f0be8),var(--wood);
+  background-size:100% 100%,850px auto;
+  font:16px/1.55 "Yu Gothic UI","Hiragino Kaku Gothic ProN",sans-serif;color:var(--cream)
+}
+.wrap{width:min(690px,94%);margin:auto}
+header{background:#18100bec;border-bottom:1px solid #ac80564d;box-shadow:0 2px 14px #0003}
+.brand,.row,nav{display:flex;align-items:center;gap:12px}
+.brand{height:62px;font:600 21px Georgia,serif;letter-spacing:2.8px}
+.brand svg{color:var(--gold)}
+main.wrap{padding:26px 0 54px}
+.row{justify-content:space-between;flex-wrap:wrap}
+h1,h2{margin:0;font:700 clamp(21px,4vw,27px)/1.5 "Yu Mincho",serif;letter-spacing:.04em}
+h2{font-size:21px;margin:0 0 12px}
+small{font:normal 13px/1.6 "Yu Gothic UI",sans-serif;color:var(--muted)}
+h1 small{display:inline-block;margin-left:6px;white-space:nowrap}
+a{color:inherit;text-decoration:none}
+button,input,select{color:inherit;font:inherit;background:#30231c;border:1px solid #886749;border-radius:6px;padding:7px 11px;accent-color:var(--gold)}
+button,select{cursor:pointer}
+input[type=search]{width:min(100%,300px);background:#120d0a99;padding:10px 14px}
+input::placeholder{color:#c5ae98}
+nav{margin:17px 0 20px;border-bottom:1px solid var(--line);flex-wrap:wrap;gap:4px}
+nav button{padding:10px 18px;color:var(--muted);border:none;border-radius:0;background:none;border-bottom:3px solid transparent}
+nav [aria-pressed=true]{color:var(--gold);border-color:var(--gold);font-weight:700}
+#sort{margin:0 0 6px auto;font-size:14px}
+#back{display:inline-block;color:var(--gold);margin:0 0 14px}
+#recent{margin-bottom:28px}
+.row + #grid{margin-top:20px}
+#recent[hidden],#back[hidden],[hidden]{display:none}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+button:hover,a:hover{color:var(--gold)}
+/* Each odd book draws the full shelf under its pair, including a lone last book. */
+.bookcase{
+  --rail:clamp(7px,1.7vw,14px);
+  --board:clamp(14px,2.8vw,22px);
+  --book:72%;
+  background:linear-gradient(#2b100559,#24120988),var(--wood) center top / 100% auto;
+  text-align:center;isolation:isolate;position:relative;
+  border-radius:5px;
+  box-shadow:0 14px 30px #09040177,0 1px 0 #ebb48077;
+}
+.bookcase:has(>a){
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  padding:var(--rail);
+  background:linear-gradient(90deg,#48200f77,transparent 1.7%,transparent 98.3%,#48200f77),var(--wood) center / cover;
+  border:1px solid #603319;
+  box-shadow:inset 0 2px 1px #ffc98d99,inset 0 -3px 2px #341706bb,0 12px 28px #09040199
+}
+.bookcase:not(:has(>a)){padding:28px 10px}
+.bookcase>a{
+  display:flex;flex-direction:column;align-items:center;position:relative;min-width:0;
+  padding:clamp(21px,4vw,32px) 0 15px;text-shadow:0 1px 3px #1b0b02;
+}
+.bookcase>a:nth-child(odd)::after{
+  content:"";position:absolute;inset:0 auto 0 0;width:200%;z-index:-1;
+  background:linear-gradient(90deg,#15090480,transparent 10%,transparent 90%,#15090480),
+    linear-gradient(#210f08a6,#371b0e55 42%,#1d0a0480 66%,#1d0b04c9),
+    var(--wood) center var(--grain,0%) / 100% auto;
+  box-shadow:inset 0 7px 14px #120701a6,inset 0 -2px 3px #14080180
+}
+.bookcase>a:nth-child(4n+3){--grain:72%}
+.bookcase>a:nth-child(6n+5){--grain:40%}
+.bookcase>a::before{
+  content:"";order:1;height:var(--board);flex:none;margin-bottom:11px;
+}
+.bookcase>a:nth-child(odd)::before{
+  align-self:flex-start;width:200%;pointer-events:none;
+  background:linear-gradient(#ffda9f99 0%,#efb47866 23%,#ffdda6cc 26%,#75401950 36%,#5423044d 80%,#331708aa),
+    var(--wood) center 35% / 100% auto;
+  box-shadow:inset 0 1px #ffe3b673,inset 0 -2px #3a190a99,0 5px 7px #14070099
+}
+.cover{
+  width:var(--book);aspect-ratio:2/3;position:relative;z-index:1;
+  background:#382219;border-radius:3px 5px 4px 2px;
+  box-shadow:1px 1px #e5d4ad,3px 1px #512f19,0 4px 6px #10050099,6px -3px 12px #14080388;
+  transition:transform .18s ease
+}
+.cover img{display:block;width:100%;height:100%;object-fit:cover;border-radius:inherit}
+.cover::after{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(90deg,#17090073,transparent 2%,#fff3 3%,#130a0033 4%,transparent 6%);
+  box-shadow:inset 0 0 0 1px #fff2
+}
+.collection .cover{box-shadow:2px 0 #eedfc3,4px -1px #5e3219,6px -2px #dfbe8d,8px -3px #502910,8px -3px 14px #160602bb,0 3px 8px #100500aa}
+.cover span{
+  position:absolute;right:6px;bottom:8px;padding:3px 8px;
+  font-size:12px;line-height:1.5;border-radius:4px;background:#1e110bee;color:#fff7e7
+}
+.collection span{color:#321c0b;background:#f6cd90;font-weight:700;text-shadow:none}
+.bookcase b,.bookcase small{order:2;width:94%;overflow-wrap:anywhere;text-wrap:balance}
+.bookcase b{font-size:clamp(14px,2.7vw,17px);line-height:1.5}
+.bookcase small{font-size:clamp(12px,2.1vw,14px);margin-top:3px}
+.collection small{color:var(--gold)}
+#recentBooks{--book:48%}
+#recentBooks progress{position:absolute;left:0;bottom:0;width:100%;height:4px;border:0;background:#332219;accent-color:#f3b065}
+progress::-moz-progress-bar{background:#f3b065}
+progress::-webkit-progress-value{background:#f3b065}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ .bookcase a[href]:hover .cover{transform:translateY(-4px)}
+}
+@media(max-width:540px){
+ .brand{height:54px;font-size:18px}
+ main.wrap{padding-top:18px}
+ input[type=search]{width:100%}
+ nav{gap:0;margin:13px 0 16px}
+ nav button{padding:10px 9px;font-size:14px}
+ #sort{font-size:13px;padding:6px 4px}
+ .bookcase>a{padding-bottom:12px}
+ .cover span{font-size:11px;bottom:6px;right:4px;padding:2px 5px}
+ #recentBooks{--book:56%}
+}

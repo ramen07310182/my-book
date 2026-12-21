@@ -32,13 +32,13 @@ function renderRecent() {
   for (const {w,p} of recent) {
     const link = document.createElement('a')
     link.href = './viewer.html?id=' + encodeURIComponent(w.id)
-    link.innerHTML = '<img alt=""><div><small></small><b></b><span></span><progress max="1" aria-label="読書進捗"></progress></div>'
+    link.innerHTML = '<div class="cover"><img alt=""><span></span><progress max="1" aria-label="読書進捗"></progress></div><b></b><small></small>'
     link.querySelector('img').src = workBase(w) + (w.cover || 'cover.jpg')
     link.querySelector('small').textContent = w.series
       ? w.series + (w.volume ? ' ・ 第' + w.volume + '巻' : '')
       : w.type === 'manga' ? '漫画' : '小説'
     link.querySelector('b').textContent = w.title
-    link.querySelector('span').textContent = progress(w,p) + '  ›'
+    link.querySelector('span').textContent = progress(w,p)
     link.querySelector('progress').value = w.type === 'manga'
       ? p.page / (w.pages?.length || w.pageCount) : p.ratio
     list.append(link)

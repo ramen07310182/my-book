@@ -3,16 +3,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>本棚 | MY BOOK</title>
-<link rel="stylesheet" href="./css/style.css?v=sort1">
+<link rel="stylesheet" href="./css/shelf.css?v=walnut1">
 <link rel="stylesheet" href="./css/progress.css?v=1">
 <script defer src="./js/progress.js?v=1"></script>
 <script defer src="./js/books.js?v=folders2"></script>
-<script defer src="./js/shelf.js?v=sync1"></script>
-<header><div class="wrap brand"><i></i>MY BOOK<button id="syncButton" hidden>履歴同期</button></div></header>
+<script defer src="./js/shelf.js?v=walnut1"></script>
+<header><div class="wrap brand"><svg width="30" height="28" viewBox="0 0 30 28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M15 7Q10 3 2 4V22Q10 21 15 25Q20 21 28 22V4Q20 3 15 7V25"/><path fill="currentColor" stroke="none" d="M20 4h4v10l-2-2-2 2z"/></svg>MY BOOK<button id="syncButton" hidden>履歴同期</button></div></header>
 <main class="wrap">
  <section id="recent" aria-labelledby="recentTitle" hidden>
   <h2 id="recentTitle">続きを読む</h2>
-  <div id="recentBooks"></div>
+  <div id="recentBooks" class="bookcase"></div>
  </section>
  <a id="back" hidden href="./index.html">‹ 本棚に戻る</a>
  <div class="row"><h1>本棚 <small id="count"></small></h1>
@@ -24,6 +24,6 @@
    <option value="volumes">巻数の多い順</option>
   </select>
  </nav>
- <div id="grid" aria-live="polite">読み込み中…</div>
+ <div id="grid" class="bookcase" aria-live="polite">読み込み中…</div>
 </main>
 </html>
