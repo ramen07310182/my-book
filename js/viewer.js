@@ -235,11 +235,18 @@ function novel(text, work) {
     article.textContent = page.body
     slider.value = number
     $('#position').textContent = number + ' / ' + pages.length
-    $('#prev').disabled = number === 1
-    $('#next').disabled = number === pages.length
+    $('#prev').disabled = number === 1 && !work.previous
+    $('#prev').textContent = number === 1 && work.previous ? '前話 ›' : '前へ ›'
+    $('#next').textContent = number === pages.length && work.next ? '‹ 次話' : '‹ 次へ'
+    $('#next').disabled = number === pages.length && !work.next
     save()
   }
-  const turn = dir => show(state.page + dir)
+  function turn(dir) {
+    const target = state.page + dir
+    if (pages[target - 1]) return show(target)
+    const chapter = dir > 0 ? work.next : work.previous
+    if (chapter) location.href = viewerLink(chapter.id)
+  }
   slider.oninput = () => show(Number(slider.value))
   $('#next').onclick = () => turn(1)
   $('#prev').onclick = () => turn(-1)
@@ -269,7 +276,7 @@ function novel(text, work) {
 
 async function init() {
   try {
-    const catalog = JSON.parse(await readBookFile('./works/catalog.json')).works
+    const {works, readable:catalog} = await bookCatalog()
     const w = catalog.find(item=>item.id===id)
     if (!w) throw Error()
     function checkPosition() {
@@ -289,12 +296,19 @@ async function init() {
       if (e.key === key && !document.hidden) checkPosition()
     })
     document.addEventListener('visibilitychange', () => { if (!document.hidden) checkPosition() })
-    if (w.series) {
+    if (w.parentId) {
+      const parent = works.find(book => book.id === w.parentId)
+      w.next = parent.chapters[w.number]
+      w.previous = parent.chapters[w.number - 2]
+      const back = $('header a')
+      back.href = contentsLink(w.parentId)
+      back.textContent = '‹ 目次'
+    } else if (w.series) {
       const back = $('header a')
       back.href = './index.html?series=' + encodeURIComponent(w.series)
       back.textContent = w.type === 'novel' ? '‹ 作品一覧' : '‹ 巻一覧'
     }
-    document.title = $('#title').textContent = w.title
+    document.title = $('#title').textContent = w.number ? '第' + w.number + '話　' + w.subtitle : w.title
     const base = workBase(w)
     if (w.type === 'manga') manga(w, base)
     else novel(await readBookFile(base + (w.body || 'body.txt')), w)

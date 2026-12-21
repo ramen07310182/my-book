@@ -137,8 +137,15 @@ const readingSync = (() => {
     }
     for (const [key,value] of imports) localStorage.setItem(key,value)
     if (imports.length) onUpdate()
-    const recent = works.map(w=>w.id).filter(id=>books[id])
-      .sort((a,b)=>books[b].lastRead-books[a].lastRead).slice(0,3)
+    const seen = new Set()
+    const recent = works.filter(w => books[w.id])
+      .sort((a,b) => books[b.id].lastRead - books[a.id].lastRead)
+      .filter(w => {
+        const group = w.parentId || w.id
+        if (seen.has(group)) return false
+        seen.add(group)
+        return true
+      }).slice(0,3).map(w => w.id)
     return changed ? {version:1,books,recent} : null
   }
   async function exchange() {

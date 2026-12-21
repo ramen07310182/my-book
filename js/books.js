@@ -23,3 +23,25 @@ async function readBookFile(path) {
   if (!response.ok) throw Error(path)
   return response.text()
 }
+
+// One shelf entry per novel, one stable reading position per episode.
+async function bookCatalog() {
+  const {works} = JSON.parse(await readBookFile('./works/catalog.json'))
+  const readable = works.flatMap(w => {
+    if (!w.episodes) return [w]
+    w.chapters = w.episodes.map((e,i) => ({
+      type:'novel', folder:w.folder || w.id, series:w.series, title:w.title,
+      direction:w.direction, cover:w.cover, parentId:w.id, number:i+1,
+      ...e, id:w.id + '/' + e.body
+    }))
+    return w.chapters
+  })
+  return {works, readable}
+}
+
+function viewerLink(id) {
+  return './viewer.html?id=' + encodeURIComponent(id)
+}
+function contentsLink(id) {
+  return './index.html?book=' + encodeURIComponent(id)
+}

@@ -5,7 +5,19 @@ const series = new URLSearchParams(location.search).get('series')
 const normalize = s => s.normalize('NFKC').toLowerCase()
 let works = [], type = 'all', novelList = false
 
+const bookId = new URLSearchParams(location.search).get('book')
+let selectedBook
 function readingState(w) {
+  if (w.chapters) {
+    let latest
+    for (const chapter of w.chapters) {
+      const p = readingState(chapter)
+      if (p && (!latest || (p.lastRead || 0) > (latest.lastRead || 0))) {
+        latest = {...p, chapter}
+      }
+    }
+    return latest
+  }
   try {
     const p = JSON.parse(localStorage.getItem('my-book:' + w.id))
     if (Number.isFinite(w.type === 'manga' ? p?.page : p?.ratio)) return p
@@ -14,13 +26,14 @@ function readingState(w) {
 
 function progress(w, p = readingState(w)) {
   if (!p) return '未読'
+  if (p.chapter) return '第' + p.chapter.number + '話・' + Math.round(p.ratio * 100) + '%'
   return w.type === 'manga'
     ? p.page + ' / ' + (w.pages?.length || w.pageCount) + ' ページ'
     : Math.round(p.ratio * 100) + '%'
 }
 
 function renderRecent() {
-  if (series) return
+  if (series || bookId) return
   const list = document.querySelector('#recentBooks')
   list.replaceChildren()
   const recent = works.map(w => ({w, p:readingState(w)}))
@@ -31,7 +44,7 @@ function renderRecent() {
   document.querySelector('#recent').hidden = !recent.length
   for (const {w,p} of recent) {
     const link = document.createElement('a')
-    link.href = './viewer.html?id=' + encodeURIComponent(w.id)
+    link.href = viewerLink(p.chapter?.id || w.id)
     link.innerHTML = '<div class="cover"><img alt=""><span></span><progress max="1" aria-label="読書進捗"></progress></div><b></b><small></small>'
     link.querySelector('img').src = workBase(w) + (w.cover || 'cover.jpg')
     link.querySelector('small').textContent = w.series
@@ -61,10 +74,10 @@ function card(w, volumes) {
     link.querySelector('span').textContent = '本文準備中'
     link.querySelector('small').textContent = w.volume ? '第' + w.volume + '巻' : '漫画'
   } else {
-    link.href = './viewer.html?id=' + encodeURIComponent(w.id)
+    link.href = w.chapters ? contentsLink(w.id) : viewerLink(w.id)
     link.querySelector('b').textContent = w.title
     link.querySelector('span').textContent = progress(w)
-    link.querySelector('small').textContent = series && !novelList
+    link.querySelector('small').textContent = w.chapters ? '全' + w.chapters.length + '話 ・ 目次を見る ›' : series && !novelList
       ? '第' + w.volume + '巻 ・ ' + (w.pages?.length || w.pageCount) + 'ページ'
       : [w.type === 'manga' ? '漫画' : '小説', ...w.tags].join(' ・ ')
   }
@@ -80,12 +93,40 @@ function compareGroups(a, b) {
   return kana.compare(reading(a[0]), reading(b[0]))
 }
 
+function renderChapters() {
+  grid.replaceChildren()
+  const words = normalize(search.value).trim().split(/\s+/)
+  const latest = readingState(selectedBook)
+  const resume = document.querySelector('#resumeChapter')
+  resume.hidden = !latest
+  if (latest) {
+    resume.href = viewerLink(latest.chapter.id)
+    resume.textContent = '第' + latest.chapter.number + '話の続きを読む　›'
+  }
+  for (const ch of selectedBook.chapters) {
+    const label = '第' + ch.number + '話'
+    const text = normalize(label + ' ' + ch.subtitle)
+    if (!words.every(word => text.includes(word))) continue
+    const link = document.createElement('a')
+    link.href = viewerLink(ch.id)
+    link.innerHTML = '<small></small><b></b><span></span>'
+    link.querySelector('small').textContent = label
+    link.querySelector('b').textContent = ch.subtitle
+    link.querySelector('span').textContent = progress(ch)
+    if (ch.id === latest?.chapter.id) link.className = 'lastChapter'
+    grid.append(link)
+  }
+  document.querySelector('#count').textContent = grid.childElementCount + ' 話'
+  if (!grid.children.length) grid.textContent = '該当する話はありません。'
+}
+
 function render() {
+  if (selectedBook) return renderChapters()
   renderRecent()
   grid.replaceChildren()
   const words = normalize(search.value).trim().split(/\s+/)
   const matches = w => {
-    const text = normalize([w.series, w.title, ...w.tags].join(' '))
+    const text = normalize([w.series, w.title, ...w.tags, ...(w.episodes || []).map(e => e.subtitle)].join(' '))
     return words.every(word => text.includes(word))
   }
   const groups = new Map()
@@ -109,8 +150,25 @@ function render() {
 
 async function load() {
   try {
-    works = JSON.parse(await readBookFile('./works/catalog.json')).works
-    if (series) {
+    const catalog = await bookCatalog()
+    works = catalog.works
+    if (bookId) {
+      selectedBook = works.find(w => w.id === bookId && w.chapters)
+      if (!selectedBook) throw Error()
+      document.title = selectedBook.title + ' | 目次'
+      document.querySelector('h1').firstChild.textContent = selectedBook.title + ' '
+      document.querySelector('nav').remove()
+      const back = document.querySelector('#back')
+      back.href = './index.html?series=' + encodeURIComponent(selectedBook.series)
+      back.textContent = '‹ ' + selectedBook.series
+      back.hidden = false
+      search.placeholder = '話数・副題で検索'
+      search.setAttribute('aria-label',search.placeholder)
+      grid.className = 'chapterList'
+      const resume = document.createElement('a')
+      resume.id = 'resumeChapter'
+      grid.before(resume)
+    } else if (series) {
       document.title = series + ' | MY BOOK'
       document.querySelector('h1').firstChild.textContent = series + ' '
       novelList = works.some(w => w.series === series && w.type === 'novel')
@@ -124,7 +182,7 @@ async function load() {
       document.querySelector('#back').hidden = false
       if (!novelList) works.sort((a,b) => (a.volume || 0) - (b.volume || 0))
     }
-    if (!series || novelList) {
+    if (!bookId && (!series || novelList)) {
       try {
         const saved = localStorage.getItem(sortKey)
         if (Array.from(sortMenu.options).some(o => o.value === saved)) sortMenu.value = saved
@@ -143,7 +201,7 @@ async function load() {
     search.oninput = render
     window.onpageshow = render
     window.onstorage = render
-    readingSync.start(works, render)
+    readingSync.start(catalog.readable, render)
   } catch {
     grid.textContent = location.protocol === 'file:' ? 'update-local.cmd を実行して再読み込みしてください。' : '作品一覧を読み込めません。works/catalog.json を確認してください。'
   }

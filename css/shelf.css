@@ -122,3 +122,17 @@ progress::-webkit-progress-value{background:#f3b065}
  #recentBooks small{font-size:11px}
  #recentBooks .cover span{font-size:10px;right:2px;padding:2px 3px;white-space:nowrap}
 }
+/* Long-form table of contents */
+#resumeChapter:not([hidden]){
+  display:block;width:fit-content;margin:18px 0 0;padding:8px 15px;
+  border-radius:6px;background:var(--gold);color:#321b0b;font-weight:700
+}
+.chapterList{margin-top:18px;background:#24160de6;border:1px solid #8c5b39;border-radius:8px;overflow:hidden}
+.chapterList a{display:grid;grid-template-columns:3.4em 1fr auto;align-items:center;gap:10px;min-height:62px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.chapterList a:last-child{border-bottom:none}
+.chapterList a:is(:hover,:focus-visible,.lastChapter){background:#ae77452e;color:var(--gold)}
+.chapterList a:focus-visible{outline-offset:-3px}
+.chapterList b{overflow-wrap:anywhere;font-size:clamp(14px,3.8vw,17px)}
+.chapterList span{font-size:12px;color:var(--muted)}
+.chapterList span::after{content:"  ›";color:var(--gold)}
+@media(max-width:420px){.chapterList a{padding:10px;gap:6px;grid-template-columns:3em 1fr auto}}
