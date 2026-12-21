@@ -75,3 +75,17 @@ nav{flex-wrap:wrap}
  nav button{padding:10px 9px;font-size:14px}
  #sort{font-size:13px;padding:6px 4px}
 }
+
+#continueDialog{
+  width:min(92vw,400px);padding:22px;border:1px solid #916749;border-radius:14px;
+  color:#fff4dd;background:#271c16;box-shadow:0 14px 48px #0008
+}
+#continueDialog::backdrop{background:#090503b8}
+#continueTitle{margin:0 0 18px;font-size:20px}
+#continueBook{margin:0;color:#e0bd93;font-size:13px}
+#continueName{margin:4px 0 22px;font-weight:700;overflow-wrap:anywhere}
+#continueDialog form{display:grid;grid-template-columns:1fr 1.35fr;gap:10px}
+#continueDialog button{min-height:46px;padding:7px 4px;background:#3a2d24;border-color:#86644b}
+#continueDialog button:hover{color:white}
+#continueDialog #continueRead{background:#f3c183;color:#321b0b;font-weight:bold}
+#continueDialog button:focus-visible{outline:2px solid #ffe1b7;outline-offset:3px}

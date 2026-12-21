@@ -3,11 +3,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>リーダー | MY BOOK</title>
-<link rel="stylesheet" href="./css/style.css?v=pages2">
+<link rel="stylesheet" href="./css/style.css?v=continue1">
 <link rel="stylesheet" href="./css/progress.css?v=1">
 <script defer src="./js/progress.js?v=long1"></script>
 <script defer src="./js/books.js?v=long1"></script>
-<script defer src="./js/viewer.js?v=long1"></script>
+<script defer src="./js/viewer.js?v=continue1"></script>
 <body class="reader">
 <header>
  <div class="row"><a href="./index.html">‹ 本棚</a><strong id="title"></strong><output id="position"></output><button id="syncButton" hidden>履歴同期</button></div>
@@ -15,4 +15,13 @@
 </header>
 <main id="view" tabindex="0" aria-label="本文">読み込み中…</main>
 <footer hidden><button id="next">‹ 次へ</button><input type="range" min="1" id="page" dir="rtl" aria-label="ページ"><button id="prev">前へ ›</button></footer>
+<dialog id="continueDialog" aria-labelledby="continueTitle" aria-describedby="continueBook continueName">
+  <h2 id="continueTitle"></h2>
+  <p id="continueBook"></p>
+  <p id="continueName"></p>
+  <form method="dialog">
+    <button autofocus>このまま</button>
+    <button id="continueRead" type="button"></button>
+  </form>
+</dialog>
 </body></html>

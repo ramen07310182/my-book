@@ -73,6 +73,25 @@ function enableSwipe(turn) {
   }, true)
 }
 
+function askToContinue(next) {
+  const dialog = $('#continueDialog')
+  if (!next || dialog.open) return
+  const chapter = !!next.parentId
+  const label = chapter ? '次の話' : '次の巻'
+  $('#continueTitle').textContent = label + 'を読みますか？'
+  $('#continueBook').textContent = chapter ? next.title : next.series
+  $('#continueName').textContent = chapter
+    ? '第' + next.number + '話　' + next.subtitle
+    : '第' + next.volume + '巻　' + next.title
+  const button = $('#continueRead')
+  button.textContent = label + 'を読む'
+  button.onclick = () => {
+    dialog.close()
+    location.href = viewerLink(next.id)
+  }
+  dialog.showModal()
+}
+
 function manga(w, base) {
   const files = w.pages || Array.from({length:w.pageCount}, (_,i) =>
     'pages/' + String(i + 1).padStart(3,'0') + '.jpg')
@@ -91,7 +110,9 @@ function manga(w, base) {
     const p = state.page
     slider.value = p
     $('#position').textContent = p + (step() === 2 && p < n ? '–' + (p+1) : '') + ' / ' + n
-    $('#next').disabled = p + step() > n
+    const last = p + step() > n
+    $('#next').disabled = last && !w.next
+    $('#next').textContent = last && w.next ? '‹ 次巻' : '‹ 次へ'
     $('#prev').disabled = p === 1
     save()
   }
@@ -119,7 +140,12 @@ function manga(w, base) {
     } else draw()
   }
   function turn(dir) {
-    if (dir > 0 && state.page + step() > n) return
+    if (dir > 0 && state.page + step() > n) {
+      if (vertical() && view.scrollTop + view.clientHeight < view.scrollHeight - 1) {
+        return go(n)
+      }
+      return askToContinue(w.next)
+    }
     go(state.page + dir*step())
   }
   view.onscroll = () => {
@@ -134,7 +160,7 @@ function manga(w, base) {
   enableSwipe(turn)
   view.onclick = e => turn(e.clientX < innerWidth/2 ? 1 : -1)
   window.onkeydown = e => {
-    if (e.target.matches('select,input')) return
+    if (document.querySelector('dialog[open]') || e.target.matches('select,input')) return
     if (['ArrowLeft','ArrowRight'].includes(e.key)) {
       e.preventDefault()
       turn(e.key === 'ArrowLeft' ? 1 : -1)
@@ -244,15 +270,15 @@ function novel(text, work) {
   function turn(dir) {
     const target = state.page + dir
     if (pages[target - 1]) return show(target)
-    const chapter = dir > 0 ? work.next : work.previous
-    if (chapter) location.href = viewerLink(chapter.id)
+    if (dir > 0) return askToContinue(work.next)
+    if (work.previous) location.href = viewerLink(work.previous.id)
   }
   slider.oninput = () => show(Number(slider.value))
   $('#next').onclick = () => turn(1)
   $('#prev').onclick = () => turn(-1)
   enableSwipe(turn)
   window.onkeydown = e => {
-    if (e.target.matches('select,input')) return
+    if (document.querySelector('dialog[open]') || e.target.matches('select,input')) return
     if (['ArrowLeft','ArrowRight'].includes(e.key)) {
       e.preventDefault()
       turn(e.key === 'ArrowLeft' ? 1 : -1)
@@ -304,6 +330,11 @@ async function init() {
       back.href = contentsLink(w.parentId)
       back.textContent = '‹ 目次'
     } else if (w.series) {
+      if (w.type === 'manga' && Number.isInteger(w.volume)) {
+        const next = works.find(item => item.type === 'manga' &&
+          item.series === w.series && item.volume === w.volume + 1)
+        if ((next?.pages?.length ?? next?.pageCount) > 0) w.next = next
+      }
       const back = $('header a')
       back.href = './index.html?series=' + encodeURIComponent(w.series)
       back.textContent = w.type === 'novel' ? '‹ 作品一覧' : '‹ 巻一覧'
