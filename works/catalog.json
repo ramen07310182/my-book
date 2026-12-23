@@ -489,6 +489,213 @@
             {"body":"episode19.txt","subtitle":"最終集配"},
             {"body":"episode20.txt","subtitle":"水曜、二名"}
         ]
+    },
+    {
+        "id": "Codex 世にも奇妙な物語風/あなたの代わりに生きます",
+        "series": "Codex 世にも奇妙な物語風",
+        "seriesKana": "こーでっくすよにもきみょうなものがたりふう",
+        "type": "novel",
+        "title": "あなたの代わりに生きます",
+        "titleKana": "あなたのかわりにいきます",
+        "tags": ["不思議", "全10話"],
+        "cover": "cover.png",
+        "direction": "v",
+        "episodes": [
+            {"body":"episode01.txt","subtitle":"代わりの者をよこします"},
+            {"body":"episode02.txt","subtitle":"仕事の速い男"},
+            {"body":"episode03.txt","subtitle":"十七時五分の幽霊船"},
+            {"body":"episode04.txt","subtitle":"父を一名お願いします"},
+            {"body":"episode05.txt","subtitle":"親戚が一人多い"},
+            {"body":"episode06.txt","subtitle":"ときどき、弟"},
+            {"body":"episode07.txt","subtitle":"別れの稽古"},
+            {"body":"episode08.txt","subtitle":"あたしのいないところで"},
+            {"body":"episode09.txt","subtitle":"ご本人の出演"},
+            {"body":"episode10.txt","subtitle":"あなたの代わりに生きます"}
+        ]
+    },
+    {
+        "id": "Codex 世にも奇妙な物語風/もしも株式会社",
+        "series": "Codex 世にも奇妙な物語風",
+        "seriesKana": "こーでっくすよにもきみょうなものがたりふう",
+        "type": "novel",
+        "title": "もしも株式会社",
+        "titleKana": "もしもかぶしきがいしゃ",
+        "tags": ["不思議", "全10話"],
+        "cover": "cover.png",
+        "direction": "v",
+        "episodes": [
+            {"body":"episode01.txt","subtitle":"妻は駐車がうまい"},
+            {"body":"episode02.txt","subtitle":"お代は三分ぶん"},
+            {"body":"episode03.txt","subtitle":"星を消す係"},
+            {"body":"episode04.txt","subtitle":"お電話ありがとうございます"},
+            {"body":"episode05.txt","subtitle":"只今、二百十四人待ち"},
+            {"body":"episode06.txt","subtitle":"こちら側の三十六秒"},
+            {"body":"episode07.txt","subtitle":"百十二人の留守番電話"},
+            {"body":"episode08.txt","subtitle":"失敗例の二人"},
+            {"body":"episode09.txt","subtitle":"体験と同じことがあった場合"},
+            {"body":"episode10.txt","subtitle":"お帰り用の切符"}
+        ]
+    },
+    {
+        "id": "Codex 世にも奇妙な物語風/一日一回、嘘が本当になる",
+        "series": "Codex 世にも奇妙な物語風",
+        "seriesKana": "こーでっくすよにもきみょうなものがたりふう",
+        "type": "novel",
+        "title": "一日一回、嘘が本当になる",
+        "titleKana": "いちにちいっかいうそがほんとうになる",
+        "tags": ["不思議", "全10話"],
+        "cover": "cover.png",
+        "direction": "v",
+        "episodes": [
+            {"body":"episode01.txt","subtitle":"臨時休業のお知らせ"},
+            {"body":"episode02.txt","subtitle":"年収三千万円の男"},
+            {"body":"episode03.txt","subtitle":"彼女は俺のことが好きだ"},
+            {"body":"episode04.txt","subtitle":"白い荷札"},
+            {"body":"episode05.txt","subtitle":"お取り消しは売り場まで"},
+            {"body":"episode06.txt","subtitle":"お味噌汁のおかわり"},
+            {"body":"episode07.txt","subtitle":"差出人は宮下直"},
+            {"body":"episode08.txt","subtitle":"うちの人は恥ずかしがり"},
+            {"body":"episode09.txt","subtitle":"十五分の休憩"},
+            {"body":"episode10.txt","subtitle":"お客様控え"}
+        ]
+    },
+    {
+        "id": "Codex 世にも奇妙な物語風/運の残高",
+        "series": "Codex 世にも奇妙な物語風",
+        "seriesKana": "こーでっくすよにもきみょうなものがたりふう",
+        "type": "novel",
+        "title": "運の残高",
+        "titleKana": "うんのざんだか",
+        "tags": ["不思議", "全10話"],
+        "cover": "cover.png",
+        "direction": "v",
+        "episodes": [
+            {"body":"episode01.txt","subtitle":"残高照会"},
+            {"body":"episode02.txt","subtitle":"十三円のお客様"},
+            {"body":"episode03.txt","subtitle":"家の中に坂のある家"},
+            {"body":"episode04.txt","subtitle":"チダ　シヨウジ"},
+            {"body":"episode05.txt","subtitle":"一九七回の仕送り"},
+            {"body":"episode06.txt","subtitle":"ばったり"},
+            {"body":"episode07.txt","subtitle":"赤いほうの服"},
+            {"body":"episode08.txt","subtitle":"ばんざいの仕方"},
+            {"body":"episode09.txt","subtitle":"お先にどうぞ"},
+            {"body":"episode10.txt","subtitle":"運の残高"}
+        ]
+    },
+    {
+        "id": "Codex 世にも奇妙な物語風/好感度が見える男",
+        "series": "Codex 世にも奇妙な物語風",
+        "seriesKana": "こーでっくすよにもきみょうなものがたりふう",
+        "type": "novel",
+        "title": "好感度が見える男",
+        "titleKana": "こうかんどがみえるおとこ",
+        "tags": ["不思議", "全10話"],
+        "cover": "cover.png",
+        "direction": "v",
+        "episodes": [
+            {"body":"episode01.txt","subtitle":"犬に百点負けた朝"},
+            {"body":"episode02.txt","subtitle":"小さいほうのお部屋"},
+            {"body":"episode03.txt","subtitle":"八十六軒の注文"},
+            {"body":"episode04.txt","subtitle":"部長が嫌いな人のための会"},
+            {"body":"episode05.txt","subtitle":"三ミリだけずらして"},
+            {"body":"episode06.txt","subtitle":"部長とふたりでエレベーターに乗る"},
+            {"body":"episode07.txt","subtitle":"虫を取るひと"},
+            {"body":"episode08.txt","subtitle":"八百屋で答え合わせ"},
+            {"body":"episode09.txt","subtitle":"木曜日の連載"},
+            {"body":"episode10.txt","subtitle":"好感度が見える男"}
+        ]
+    },
+    {
+        "id": "Codex 世にも奇妙な物語風/幸福税",
+        "series": "Codex 世にも奇妙な物語風",
+        "seriesKana": "こーでっくすよにもきみょうなものがたりふう",
+        "type": "novel",
+        "title": "幸福税",
+        "titleKana": "こうふくぜい",
+        "tags": ["不思議", "全10話"],
+        "cover": "cover.png",
+        "direction": "v",
+        "episodes": [
+            {"body":"episode01.txt","subtitle":"お喜びのところ失礼します"},
+            {"body":"episode02.txt","subtitle":"一年に足りないもの"},
+            {"body":"episode03.txt","subtitle":"一番の席"},
+            {"body":"episode04.txt","subtitle":"父親一名、十円"},
+            {"body":"episode05.txt","subtitle":"海鳴荘二〇六号室"},
+            {"body":"episode06.txt","subtitle":"倉田さんのご親切"},
+            {"body":"episode07.txt","subtitle":"一〇三号室の母"},
+            {"body":"episode08.txt","subtitle":"七の段"},
+            {"body":"episode09.txt","subtitle":"大晦日、午後十一時五十九分"},
+            {"body":"episode10.txt","subtitle":"ただいま"}
+        ]
+    },
+    {
+        "id": "Codex 世にも奇妙な物語風/人生のネタバレ禁止",
+        "series": "Codex 世にも奇妙な物語風",
+        "seriesKana": "こーでっくすよにもきみょうなものがたりふう",
+        "type": "novel",
+        "title": "人生のネタバレ禁止",
+        "titleKana": "じんせいのねたばれきんし",
+        "tags": ["不思議", "全10話"],
+        "cover": "cover.png",
+        "direction": "v",
+        "episodes": [
+            {"body":"episode01.txt","subtitle":"正解は二番の出口"},
+            {"body":"episode02.txt","subtitle":"当たりくじの保管場所"},
+            {"body":"episode03.txt","subtitle":"揚げパンのない月曜日"},
+            {"body":"episode04.txt","subtitle":"よろこんで辞退します"},
+            {"body":"episode05.txt","subtitle":"裏表紙の指定席"},
+            {"body":"episode06.txt","subtitle":"本人確認"},
+            {"body":"episode07.txt","subtitle":"この先は、あなた自身で"},
+            {"body":"episode08.txt","subtitle":"花嫁は三度入学する"},
+            {"body":"episode09.txt","subtitle":"町のへそから五十本"},
+            {"body":"episode10.txt","subtitle":"人生のネタバレ禁止"}
+        ]
+    },
+    {
+        "id": "Codex 世にも奇妙な物語風/人生のレビュー欄",
+        "series": "Codex 世にも奇妙な物語風",
+        "seriesKana": "こーでっくすよにもきみょうなものがたりふう",
+        "type": "novel",
+        "title": "人生のレビュー欄",
+        "titleKana": "じんせいのれびゅーらん",
+        "tags": ["不思議", "全10話"],
+        "cover": "cover.png",
+        "direction": "v",
+        "episodes": [
+            {"body":"episode01.txt","subtitle":"星を一つお預かりします"},
+            {"body":"episode02.txt","subtitle":"百円で三分"},
+            {"body":"episode03.txt","subtitle":"お使いになった方の写真"},
+            {"body":"episode04.txt","subtitle":"いいことをした日の写真"},
+            {"body":"episode05.txt","subtitle":"五つ星のお母さん"},
+            {"body":"episode06.txt","subtitle":"まったく不満はございません"},
+            {"body":"episode07.txt","subtitle":"最初のおひとり"},
+            {"body":"episode08.txt","subtitle":"役に立った"},
+            {"body":"episode09.txt","subtitle":"お母さんはいくらですか"},
+            {"body":"episode10.txt","subtitle":"人生のレビュー欄"}
+        ]
+    },
+    {
+        "id": "Codex 世にも奇妙な物語風/全員、元恋人",
+        "series": "Codex 世にも奇妙な物語風",
+        "seriesKana": "こーでっくすよにもきみょうなものがたりふう",
+        "type": "novel",
+        "title": "全員、元恋人",
+        "titleKana": "ぜんいんもとこいびと",
+        "tags": ["不思議", "全10話"],
+        "cover": "cover.png",
+        "direction": "v",
+        "episodes": [
+            {"body":"episode01.txt","subtitle":"おひさしぶりを十二回"},
+            {"body":"episode02.txt","subtitle":"利き耳の話"},
+            {"body":"episode03.txt","subtitle":"土曜日にお返しします"},
+            {"body":"episode04.txt","subtitle":"鉄塔の上から"},
+            {"body":"episode05.txt","subtitle":"十二番の都さん"},
+            {"body":"episode06.txt","subtitle":"もうひとつの銅の間"},
+            {"body":"episode07.txt","subtitle":"ご紹介者のお名前"},
+            {"body":"episode08.txt","subtitle":"黄色い本の落丁"},
+            {"body":"episode09.txt","subtitle":"好きな人が迎えに来る"},
+            {"body":"episode10.txt","subtitle":"全員、元恋人"}
+        ]
     }
   ]
 }
