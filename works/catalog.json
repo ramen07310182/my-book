@@ -696,6 +696,98 @@
             {"body":"episode09.txt","subtitle":"好きな人が迎えに来る"},
             {"body":"episode10.txt","subtitle":"全員、元恋人"}
         ]
+    },
+    {
+        "id": "NextNext/第1部",
+        "series": "NextNext",
+        "seriesKana": "ねくすとねくすと",
+        "type": "novel",
+        "title": "NextNext 第1部",
+        "titleKana": "ねくすとねくすとだい1ぶ",
+        "tags": ["長編"],
+        "cover": "表紙.png",
+        "direction": "v",
+        "episodes": [
+            {"body":"ep01.md","subtitle":"1連鎖目「とこむにの少年」"},
+            {"body":"ep02.md","subtitle":"2連鎖目「初めての対戦」"},
+            {"body":"ep03.md","subtitle":"3連鎖目「凝視」"},
+            {"body":"ep04.md","subtitle":"4連鎖目「三人目」"},
+            {"body":"ep05.md","subtitle":"5連鎖目「催促」"},
+            {"body":"ep06.md","subtitle":"6連鎖目「兄の部屋」"},
+            {"body":"ep07.md","subtitle":"7連鎖目「副砲」"},
+            {"body":"ep08.md","subtitle":"8連鎖目「県予選・開幕」"},
+            {"body":"ep09.md","subtitle":"9連鎖目「受け」"},
+            {"body":"ep10.md","subtitle":"10連鎖目「次の次」"}
+        ]
+    },
+    {
+        "id": "NextNext/第2部",
+        "series": "NextNext",
+        "seriesKana": "ねくすとねくすと",
+        "type": "novel",
+        "title": "NextNext 第2部",
+        "titleKana": "ねくすとねくすとだい2ぶ",
+        "tags": ["長編"],
+        "cover": "vol_2.png",
+        "direction": "v",
+        "episodes": [
+            {"body":"ep11.md","subtitle":"11連鎖目「合宿」"},
+            {"body":"ep12.md","subtitle":"12連鎖目「むに甲子園」"},
+            {"body":"ep13.md","subtitle":"13連鎖目「教科書」"},
+            {"body":"ep14.md","subtitle":"14連鎖目「ことりの指」"},
+            {"body":"ep15.md","subtitle":"15連鎖目「天満姉弟」"},
+            {"body":"ep16.md","subtitle":"16連鎖目「栞の一勝」"},
+            {"body":"ep17.md","subtitle":"17連鎖目「白鷺学院」"},
+            {"body":"ep18.md","subtitle":"18連鎖目「陽向」"},
+            {"body":"ep19.md","subtitle":"19連鎖目「十九連鎖の向こう」"},
+            {"body":"ep20.md","subtitle":"20連鎖目「夏の終わり」"}
+        ]
+    },
+    {
+        "id": "NextNext/第3部",
+        "series": "NextNext",
+        "seriesKana": "ねくすとねくすと",
+        "type": "novel",
+        "title": "NextNext 第3部",
+        "titleKana": "ねくすとねくすとだい3ぶ",
+        "tags": ["長編"],
+        "cover": "表紙.png",
+        "direction": "v",
+        "episodes": [
+            {"body":"ep21.md","subtitle":"21連鎖目「スランプ」"},
+            {"body":"ep22.md","subtitle":"22連鎖目「ランキング」"},
+            {"body":"ep23.md","subtitle":"23連鎖目「御影慧」"},
+            {"body":"ep24.md","subtitle":"24連鎖目「兄の真実（1）」"},
+            {"body":"ep25.md","subtitle":"25連鎖目「再会」"},
+            {"body":"ep26.md","subtitle":"26連鎖目「動かない指」"},
+            {"body":"ep27.md","subtitle":"27連鎖目「ことりの選択」"},
+            {"body":"ep28.md","subtitle":"28連鎖目「栞の進路」"},
+            {"body":"ep29.md","subtitle":"29連鎖目「兄の課題」"},
+            {"body":"ep30.md","subtitle":"30連鎖目「新しい土台」"}
+        ]
+    },
+    {
+        "id": "NextNext/第4部",
+        "series": "NextNext",
+        "seriesKana": "ねくすとねくすと",
+        "type": "novel",
+        "title": "NextNext 第4部",
+        "titleKana": "ねくすとねくすとだい4ぶ",
+        "tags": ["長編"],
+        "cover": "表紙.png",
+        "direction": "v",
+        "episodes": [
+            {"body":"ep31.md","subtitle":"31連鎖目「部長」"},
+            {"body":"ep32.md","subtitle":"32連鎖目「予選ブロック」"},
+            {"body":"ep33.md","subtitle":"33連鎖目「凝視の先」"},
+            {"body":"ep34.md","subtitle":"34連鎖目「再戦」"},
+            {"body":"ep35.md","subtitle":"35連鎖目「NextNext」"},
+            {"body":"ep36.md","subtitle":"36連鎖目「本戦」"},
+            {"body":"ep37.md","subtitle":"37連鎖目「御影（前編）」"},
+            {"body":"ep38.md","subtitle":"38連鎖目「御影（後編）」"},
+            {"body":"ep39.md","subtitle":"39連鎖目「兄弟」"},
+            {"body":"ep40.md","subtitle":"40連鎖目「次の次へ」"}
+        ]
     }
   ]
 }
