@@ -904,6 +904,26 @@
             {"body":"ep21.md","subtitle":"21頁目「鶏に言いな」"},
             {"body":"ep22.md","subtitle":"22頁目「うんと遠くから」"}
         ]
+    },
+    {
+        "id": "Claude 小説/整理番号をお取りください",
+        "series": "Claude 小説",
+        "seriesKana": "くろーどしょうせつ",
+        "folder": "Claude 小説/世にも奇妙な物語風/整理番号をお取りください",
+        "type": "novel",
+        "title": "整理番号をお取りください",
+        "titleKana": "せいりばんごうをおとりください",
+        "tags": ["短編集", "全6話", "完結"],
+        "cover": "cover.png",
+        "direction": "v",
+        "episodes": [
+            {"body":"ep01.md","subtitle":"1番「同意する」"},
+            {"body":"ep02.md","subtitle":"2番「六つめのお通し」"},
+            {"body":"ep03.md","subtitle":"3番「平均さん」"},
+            {"body":"ep04.md","subtitle":"4番「壁の向こうの明日」"},
+            {"body":"ep05.md","subtitle":"5番「留守番の子」"},
+            {"body":"ep06.md","subtitle":"6番「最後尾」"}
+        ]
     }
   ]
 }
