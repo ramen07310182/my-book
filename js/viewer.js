@@ -336,7 +336,8 @@ async function init() {
         if ((next?.pages?.length ?? next?.pageCount) > 0) w.next = next
       }
       const back = $('header a')
-      back.href = './index.html?series=' + encodeURIComponent(w.series)
+      back.href = './index.html?series=' + encodeURIComponent(w.series) +
+        (w.group ? '&group=' + encodeURIComponent(w.group) : '')
       back.textContent = w.type === 'novel' ? '‹ 作品一覧' : '‹ 巻一覧'
     }
     document.title = $('#title').textContent = w.number ? '第' + w.number + '話　' + w.subtitle : w.title
