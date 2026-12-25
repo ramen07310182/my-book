@@ -2,6 +2,10 @@ const grid = document.querySelector('#grid')
 const search = document.querySelector('#search')
 const tabs = document.querySelectorAll('nav button')
 const series = new URLSearchParams(location.search).get('series')
+// Optional shelf inside a series, for a novel published in several parts.
+const group = series && new URLSearchParams(location.search).get('group')
+const seriesLink = (name, inner) => './index.html?series=' + encodeURIComponent(name) +
+  (inner ? '&group=' + encodeURIComponent(inner) : '')
 const normalize = s => s.normalize('NFKC').toLowerCase()
 let works = [], type = 'all', novelList = false
 
@@ -64,9 +68,11 @@ function card(w, volumes) {
   link.querySelector('img').src = workBase(w) + (w.cover || 'cover.jpg')
   if (volumes) {
     link.className = 'collection'
-    link.href = './index.html?series=' + encodeURIComponent(w.series)
-    link.querySelector('b').textContent = w.series
-    link.querySelector('span').textContent = '全' + volumes.length + (w.type === 'novel' ? '作品' : '巻')
+    const inner = series ? w.group : ''
+    const size = inner ? volumes.length : new Set(volumes.map(v => v.group || v)).size
+    link.href = seriesLink(w.series, inner)
+    link.querySelector('b').textContent = inner || w.series
+    link.querySelector('span').textContent = '全' + size + (w.type === 'novel' ? '作品' : '巻')
     link.querySelector('small').textContent = w.type === 'novel' ? '作品一覧を見る ›' : '巻一覧を見る ›'
   } else if (w.type === 'manga' && w.pages?.length === 0) {
     link.setAttribute('aria-disabled', 'true')
@@ -85,11 +91,12 @@ function card(w, volumes) {
 }
 
 const sortMenu = document.querySelector('#sort')
-const sortKey = 'my-book-shelf-sort' + (series ? ':' + series : '')
+const sortKey = 'my-book-shelf-sort' + (series ? ':' + series : '') + (group ? ':' + group : '')
 const kana = new Intl.Collator('ja', {numeric:true})
 function compareGroups(a, b) {
   if (sortMenu.value === 'volumes' && a.length !== b.length) return b.length - a.length
-  const reading = w => !series && w.series ? w.seriesKana || w.series : w.titleKana || w.title
+  const reading = w => !series && w.series ? w.seriesKana || w.series
+    : series && !group && w.group ? w.groupKana || w.group : w.titleKana || w.title
   return kana.compare(reading(a[0]), reading(b[0]))
 }
 
@@ -126,14 +133,15 @@ function render() {
   grid.replaceChildren()
   const words = normalize(search.value).trim().split(/\s+/)
   const matches = w => {
-    const text = normalize([w.series, w.title, ...w.tags, ...(w.episodes || []).map(e => e.subtitle)].join(' '))
+    const text = normalize([w.series, w.group, w.title, ...w.tags, ...(w.episodes || []).map(e => e.subtitle)].join(' '))
     return words.every(word => text.includes(word))
   }
   const groups = new Map()
   for (const w of works) {
     if (series && w.series !== series) continue
+    if (group && w.group !== group) continue
     if (type !== 'all' && type !== w.type) continue
-    const key = series || !w.series ? w : w.series
+    const key = (series ? !group && w.group : w.series) || w
     if (!groups.has(key)) groups.set(key, [])
     groups.get(key).push(w)
   }
@@ -142,7 +150,7 @@ function render() {
   for (const items of ordered) {
     if (!items.some(matches)) continue
     const first = items[0]
-    card(first, !series && first.series ? items : null)
+    card(first, (series ? !group && first.group : first.series) ? items : null)
   }
   document.querySelector('#count').textContent = grid.childElementCount + (series && !novelList ? ' 巻' : ' 作品')
   if (!grid.children.length) grid.textContent = '該当する作品はありません。'
@@ -159,8 +167,8 @@ async function load() {
       document.querySelector('h1').firstChild.textContent = selectedBook.title + ' '
       document.querySelector('nav').remove()
       const back = document.querySelector('#back')
-      back.href = './index.html?series=' + encodeURIComponent(selectedBook.series)
-      back.textContent = '‹ ' + selectedBook.series
+      back.href = seriesLink(selectedBook.series, selectedBook.group)
+      back.textContent = '‹ ' + (selectedBook.group || selectedBook.series)
       back.hidden = false
       search.placeholder = '話数・副題で検索'
       search.setAttribute('aria-label',search.placeholder)
@@ -169,8 +177,8 @@ async function load() {
       resume.id = 'resumeChapter'
       grid.before(resume)
     } else if (series) {
-      document.title = series + ' | MY BOOK'
-      document.querySelector('h1').firstChild.textContent = series + ' '
+      document.title = (group || series) + ' | MY BOOK'
+      document.querySelector('h1').firstChild.textContent = (group || series) + ' '
       novelList = works.some(w => w.series === series && w.type === 'novel')
       if (novelList) {
         tabs.forEach(tab => tab.remove())
@@ -179,7 +187,12 @@ async function load() {
       } else {
         document.querySelector('nav').remove()
       }
-      document.querySelector('#back').hidden = false
+      const back = document.querySelector('#back')
+      if (group) {
+        back.href = seriesLink(series)
+        back.textContent = '‹ ' + series
+      }
+      back.hidden = false
       if (!novelList) works.sort((a,b) => (a.volume || 0) - (b.volume || 0))
     }
     if (!bookId && (!series || novelList)) {

@@ -2,7 +2,7 @@
   "_guide": [
     "小説は works/Novel/、漫画は works/Comic/ に配置します。id は全作品で固有の値にします。folder に分類フォルダからの相対パスを指定できます。省略時は id を使います。移動時は id を変えずに folder を更新すると読書履歴が残ります。表紙は cover.jpg が標準で、cover で別名を指定できます。下の works 配列に項目を追加してください。",
     "五十音順に使う読みをひらがなで指定できます。単独作品は titleKana、シリーズは seriesKana です。",
-    "短編小説をまとめるには共通の series を指定します。同じシリーズの漫画には共通の series と巻番号 volume を指定します。漫画は pages/001.jpg から順に配置し pageCount を指定。任意のファイル名の場合は pageCount の代わりに pages 配列に作品フォルダからの相対パスを読む順に列挙します。",
+    "短編小説をまとめるには共通の series を指定します。シリーズの中で複数の部に分かれた小説を1冊にまとめて見せるには、共通の group と読みの groupKana も指定します。同じシリーズの漫画には共通の series と巻番号 volume を指定します。漫画は pages/001.jpg から順に配置し pageCount を指定。任意のファイル名の場合は pageCount の代わりに pages 配列に作品フォルダからの相対パスを読む順に列挙します。",
     "長編は episodes に各話の body と subtitle を読む順に登録します。ファイル名は読書履歴にも使います。小説は UTF-8 の body.txt が標準です。1話分の本文をそのまま入れると画面に合わせて自動でページを分けます。初回は縦書きで、direction に h を指定すると横書きになります。［改ページ］だけの行で手動の区切りも指定できます。body に body.md 等を指定する場合もプレーンテキスト表示です。JSON では末尾の余分なカンマに注意してください。"
   ],
   "works": [
@@ -699,8 +699,11 @@
     },
     {
         "id": "NextNext/第1部",
-        "series": "NextNext",
-        "seriesKana": "ねくすとねくすと",
+        "series": "Claude 小説",
+        "seriesKana": "くろーどしょうせつ",
+        "group": "NextNext",
+        "groupKana": "ねくすとねくすと",
+        "folder": "Claude 小説/NextNext/第1部",
         "type": "novel",
         "title": "NextNext 第1部",
         "titleKana": "ねくすとねくすとだい1ぶ",
@@ -722,8 +725,11 @@
     },
     {
         "id": "NextNext/第2部",
-        "series": "NextNext",
-        "seriesKana": "ねくすとねくすと",
+        "series": "Claude 小説",
+        "seriesKana": "くろーどしょうせつ",
+        "group": "NextNext",
+        "groupKana": "ねくすとねくすと",
+        "folder": "Claude 小説/NextNext/第2部",
         "type": "novel",
         "title": "NextNext 第2部",
         "titleKana": "ねくすとねくすとだい2ぶ",
@@ -745,8 +751,11 @@
     },
     {
         "id": "NextNext/第3部",
-        "series": "NextNext",
-        "seriesKana": "ねくすとねくすと",
+        "series": "Claude 小説",
+        "seriesKana": "くろーどしょうせつ",
+        "group": "NextNext",
+        "groupKana": "ねくすとねくすと",
+        "folder": "Claude 小説/NextNext/第3部",
         "type": "novel",
         "title": "NextNext 第3部",
         "titleKana": "ねくすとねくすとだい3ぶ",
@@ -768,8 +777,11 @@
     },
     {
         "id": "NextNext/第4部",
-        "series": "NextNext",
-        "seriesKana": "ねくすとねくすと",
+        "series": "Claude 小説",
+        "seriesKana": "くろーどしょうせつ",
+        "group": "NextNext",
+        "groupKana": "ねくすとねくすと",
+        "folder": "Claude 小説/NextNext/第4部",
         "type": "novel",
         "title": "NextNext 第4部",
         "titleKana": "ねくすとねくすとだい4ぶ",
@@ -787,6 +799,41 @@
             {"body":"ep38.md","subtitle":"38連鎖目「御影（後編）」"},
             {"body":"ep39.md","subtitle":"39連鎖目「兄弟」"},
             {"body":"ep40.md","subtitle":"40連鎖目「次の次へ」"}
+        ]
+    },
+    {
+        "id": "Claude 小説/忘れるまで、この村で",
+        "series": "Claude 小説",
+        "seriesKana": "くろーどしょうせつ",
+        "type": "novel",
+        "title": "忘れるまで、この村で",
+        "titleKana": "わすれるまでこのむらで",
+        "tags": ["長編", "全22話", "完結"],
+        "cover": "cover.jpg",
+        "direction": "v",
+        "episodes": [
+            {"body":"ep01.md","subtitle":"1頁目「一枚、多い」"},
+            {"body":"ep02.md","subtitle":"2頁目「とげのある星」"},
+            {"body":"ep03.md","subtitle":"3頁目「三つ目がすこし遅い」"},
+            {"body":"ep04.md","subtitle":"4頁目「十まで数えて」"},
+            {"body":"ep05.md","subtitle":"5頁目「曲がった釘」"},
+            {"body":"ep06.md","subtitle":"6頁目「数に入っていないもの」"},
+            {"body":"ep07.md","subtitle":"7頁目「足りない音」"},
+            {"body":"ep08.md","subtitle":"8頁目「霧の出る前に」"},
+            {"body":"ep09.md","subtitle":"9頁目「人の帳簿」"},
+            {"body":"ep10.md","subtitle":"10頁目「湯は、あとで」"},
+            {"body":"ep11.md","subtitle":"11頁目「尋ね人」"},
+            {"body":"ep12.md","subtitle":"12頁目「最後のひとつ」"},
+            {"body":"ep13.md","subtitle":"13頁目「朝めしのあとで」"},
+            {"body":"ep14.md","subtitle":"14頁目「まけません」"},
+            {"body":"ep15.md","subtitle":"15頁目「手の知らない味」"},
+            {"body":"ep16.md","subtitle":"16頁目「三杯では足りない」"},
+            {"body":"ep17.md","subtitle":"17頁目「踏まないもの」"},
+            {"body":"ep18.md","subtitle":"18頁目「はじめのひとつ」"},
+            {"body":"ep19.md","subtitle":"19頁目「もういいかい」"},
+            {"body":"ep20.md","subtitle":"20頁目「食べました」"},
+            {"body":"ep21.md","subtitle":"21頁目「鶏に言いな」"},
+            {"body":"ep22.md","subtitle":"22頁目「うんと遠くから」"}
         ]
     }
   ]
