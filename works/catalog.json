@@ -948,6 +948,30 @@
             {"body":"ep05.md","subtitle":"5枚目「この傘は、返さなくていいです」"},
             {"body":"ep06.md","subtitle":"6枚目「この貼り紙は、はがさないでください」"}
         ]
+    },
+    {
+        "id": "Claude 小説/たまごの育て方",
+        "series": "Claude 小説",
+        "seriesKana": "くろーどしょうせつ",
+        "group": "世にも奇妙な物語風",
+        "groupKana": "よにもきみょうなものがたりふう",
+        "folder": "Claude 小説/世にも奇妙な物語風/たまごの育て方",
+        "type": "novel",
+        "title": "たまごの育て方",
+        "titleKana": "たまごのそだてかた",
+        "tags": ["長編", "全8章", "完結"],
+        "cover": "cover.png",
+        "direction": "v",
+        "episodes": [
+            {"body":"ep01.md","subtitle":"第一章　届いた日"},
+            {"body":"ep02.md","subtitle":"第二章　中身を決めつけないでください"},
+            {"body":"ep03.md","subtitle":"第三章　夜に鳴くことがあります"},
+            {"body":"ep04.md","subtitle":"第四章　人に見せないでください"},
+            {"body":"ep05.md","subtitle":"第五章　冷えることがあります"},
+            {"body":"ep06.md","subtitle":"第六章　外が見えなくなります"},
+            {"body":"ep07.md","subtitle":"第七章　手伝わないでください"},
+            {"body":"ep08.md","subtitle":"第八章　中身"}
+        ]
     }
   ]
 }
