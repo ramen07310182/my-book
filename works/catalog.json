@@ -924,6 +924,26 @@
             {"body":"ep05.md","subtitle":"5番「留守番の子」"},
             {"body":"ep06.md","subtitle":"6番「最後尾」"}
         ]
+    },
+    {
+        "id": "Claude 小説/この貼り紙は、はがさないでください",
+        "series": "Claude 小説",
+        "seriesKana": "くろーどしょうせつ",
+        "folder": "Claude 小説/世にも奇妙な物語風/この貼り紙は、はがさないでください",
+        "type": "novel",
+        "title": "この貼り紙は、はがさないでください",
+        "titleKana": "このはりがみははがさないでください",
+        "tags": ["短編集", "全6話", "完結"],
+        "cover": "cover.png",
+        "direction": "v",
+        "episodes": [
+            {"body":"ep01.md","subtitle":"1枚目「四階のボタンは、二回押さないでください」"},
+            {"body":"ep02.md","subtitle":"2枚目「この椅子に、お礼を言わないでください」"},
+            {"body":"ep03.md","subtitle":"3枚目「午後三時の犬には、道をゆずってください」"},
+            {"body":"ep04.md","subtitle":"4枚目「この鏡からは、先に目をそらさないでください」"},
+            {"body":"ep05.md","subtitle":"5枚目「この傘は、返さなくていいです」"},
+            {"body":"ep06.md","subtitle":"6枚目「この貼り紙は、はがさないでください」"}
+        ]
     }
   ]
 }
