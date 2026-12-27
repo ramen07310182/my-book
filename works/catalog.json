@@ -972,6 +972,29 @@
             {"body":"ep07.md","subtitle":"第七章　手伝わないでください"},
             {"body":"ep08.md","subtitle":"第八章　中身"}
         ]
+    },
+    {
+        "id": "Claude 小説/島が、けさも少し小さい",
+        "group": "世にも奇妙な物語風",
+        "groupKana": "よにもきみょうなものがたりふう",
+        "series": "Claude 小説",
+        "seriesKana": "くろーどしょうせつ",
+        "type": "novel",
+        "title": "島が、けさも少し小さい",
+        "titleKana": "しまがけさもすこしちいさい",
+        "tags": ["長編", "全8話"],
+        "cover": "cover.png",
+        "direction": "v",
+        "episodes": [
+            {"body":"ep01.md","subtitle":"一日目　当選おめでとうございます"},
+            {"body":"ep02.md","subtitle":"二日目・三日目　二十三歩たりない"},
+            {"body":"ep03.md","subtitle":"四日目　船が来ない"},
+            {"body":"ep04.md","subtitle":"五日目　だれのせいか"},
+            {"body":"ep05.md","subtitle":"六日目　縮んだ人"},
+            {"body":"ep06.md","subtitle":"七日目　迎えの船"},
+            {"body":"ep07.md","subtitle":"八日目・九日目　寝るしかない"},
+            {"body":"ep08.md","subtitle":"十日目　ひとまわり"}
+        ]
     }
   ]
 }
