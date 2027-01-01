@@ -1619,6 +1619,7 @@
         "groupKana": "よにもきみょうなものがたりふう",
         "series": "Claude 小説",
         "seriesKana": "くろーどしょうせつ",
+        "folder": "Claude 小説/世にも奇妙な物語風/島が、けさも少し小さい",
         "type": "novel",
         "title": "島が、けさも少し小さい",
         "titleKana": "しまがけさもすこしちいさい",
@@ -1634,6 +1635,84 @@
             {"body":"ep06.md","subtitle":"七日目　迎えの船"},
             {"body":"ep07.md","subtitle":"八日目・九日目　寝るしかない"},
             {"body":"ep08.md","subtitle":"十日目　ひとまわり"}
+        ]
+    },
+    {
+        "id": "Claude 小説/あなたのことを、みんな知っている",
+        "series": "Claude 小説",
+        "seriesKana": "くろーどしょうせつ",
+        "group": "世にも奇妙な物語風",
+        "groupKana": "よにもきみょうなものがたりふう",
+        "folder": "Claude 小説/世にも奇妙な物語風/あなたのことを、みんな知っている",
+        "type": "novel",
+        "title": "あなたのことを、みんな知っている",
+        "titleKana": "あなたのことをみんなしっている",
+        "tags": ["長編", "全10話", "完結"],
+        "cover": "cover.png",
+        "direction": "v",
+        "episodes": [
+            {"body":"episode01.txt","subtitle":"初めての常連客"},
+            {"body":"episode02.txt","subtitle":"知らない知人"},
+            {"body":"episode03.txt","subtitle":"誰にも話していない秘密"},
+            {"body":"episode04.txt","subtitle":"私の名前の本"},
+            {"body":"episode05.txt","subtitle":"累計発行部数三千万部"},
+            {"body":"episode06.txt","subtitle":"人気投票"},
+            {"body":"episode07.txt","subtitle":"読者が望んだ離婚"},
+            {"body":"episode08.txt","subtitle":"作者との面会"},
+            {"body":"episode09.txt","subtitle":"主人公の反抗"},
+            {"body":"episode10.txt","subtitle":"ご愛読ありがとうございました"}
+        ]
+    },
+    {
+        "id": "Claude 小説/いい人だけが住む町",
+        "series": "Claude 小説",
+        "seriesKana": "くろーどしょうせつ",
+        "group": "世にも奇妙な物語風",
+        "groupKana": "よにもきみょうなものがたりふう",
+        "folder": "Claude 小説/世にも奇妙な物語風/いい人だけが住む町",
+        "type": "novel",
+        "title": "いい人だけが住む町",
+        "titleKana": "いいひとだけがすむまち",
+        "tags": ["長編", "全10話", "完結"],
+        "cover": "cover.png",
+        "direction": "v",
+        "episodes": [
+            {"body":"episode01.txt","subtitle":"理想の移住先"},
+            {"body":"episode02.txt","subtitle":"怒らない住民たち"},
+            {"body":"episode03.txt","subtitle":"悪口を言ってください"},
+            {"body":"episode04.txt","subtitle":"幸福推進委員会"},
+            {"body":"episode05.txt","subtitle":"誰も泣かない葬儀"},
+            {"body":"episode06.txt","subtitle":"優しさの代償"},
+            {"body":"episode07.txt","subtitle":"午前三時の町内放送"},
+            {"body":"episode08.txt","subtitle":"町で一番嫌われている男"},
+            {"body":"episode09.txt","subtitle":"最後の悪人"},
+            {"body":"episode10.txt","subtitle":"とてもいい人ですね"}
+        ]
+    },
+    {
+        "id": "Claude 小説/昨日まで、私だった人",
+        "series": "Claude 小説",
+        "seriesKana": "くろーどしょうせつ",
+        "group": "世にも奇妙な物語風",
+        "groupKana": "よにもきみょうなものがたりふう",
+        "folder": "Claude 小説/世にも奇妙な物語風/昨日まで、私だった人",
+        "type": "novel",
+        "title": "昨日まで、私だった人",
+        "titleKana": "きのうまでわたしだったひと",
+        "tags": ["長編", "全10話", "完結"],
+        "cover": "cover.png",
+        "direction": "v",
+        "episodes": [
+            {"body":"episode01.txt","subtitle":"私を訪ねてきた私"},
+            {"body":"episode02.txt","subtitle":"同じ記憶"},
+            {"body":"episode03.txt","subtitle":"母の違和感"},
+            {"body":"episode04.txt","subtitle":"卒業アルバム"},
+            {"body":"episode05.txt","subtitle":"夫が覚えている女性"},
+            {"body":"episode06.txt","subtitle":"私の知らない結婚記念日"},
+            {"body":"episode07.txt","subtitle":"人格保管サービス"},
+            {"body":"episode08.txt","subtitle":"本物の条件"},
+            {"body":"episode09.txt","subtitle":"昨日までの私"},
+            {"body":"episode10.txt","subtitle":"おかえりなさい"}
         ]
     }
   ]
