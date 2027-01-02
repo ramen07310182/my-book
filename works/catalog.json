@@ -1862,6 +1862,31 @@
         ]
     },
     {
+        "id": "Claude 小説/傷の在処",
+        "series": "Claude 小説",
+        "seriesKana": "くろーどしょうせつ",
+        "type": "novel",
+        "title": "傷の在処",
+        "titleKana": "きずのありか",
+        "tags": ["長編"],
+        "cover": "cover.png",
+        "direction": "v",
+        "episodes": [
+            {"body":"ep01.md","subtitle":"第一章　昼休み"},
+            {"body":"ep02.md","subtitle":"第二章　よく晴れた都"},
+            {"body":"ep03.md","subtitle":"第三章　五時間目"},
+            {"body":"ep04.md","subtitle":"第四章　見送り"},
+            {"body":"ep05.md","subtitle":"第五章　奥歯"},
+            {"body":"ep06.md","subtitle":"第六章　人相書き"},
+            {"body":"ep07.md","subtitle":"第七章　ボタン"},
+            {"body":"ep08.md","subtitle":"第八章　三歩"},
+            {"body":"ep09.md","subtitle":"第九章　歩く順番"},
+            {"body":"ep10.md","subtitle":"第十章　前の晩"},
+            {"body":"ep11.md","subtitle":"第十一章　鐘"},
+            {"body":"ep12.md","subtitle":"第十二章　持ち手"}
+        ]
+    },
+    {
         "id": "Claude 小説/整理番号をお取りください",
         "series": "Claude 小説",
         "seriesKana": "くろーどしょうせつ",
